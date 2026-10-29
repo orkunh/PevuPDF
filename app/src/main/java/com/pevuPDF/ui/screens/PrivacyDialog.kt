@@ -1,5 +1,8 @@
 package com.pevuPDF.ui.screens
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.content.Intent
 import android.net.Uri
 import android.webkit.WebResourceRequest
@@ -30,13 +33,13 @@ fun PrivacyDialog(onClose: () -> Unit) {
     }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Scaffold(Modifier.fillMaxSize().safeDrawingPadding().padding(bottom = 32.dp), topBar = {
-            TopAppBar(title = { Text("Pevu PDF · Gizlilik") }, navigationIcon = {
-                IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, "Kapat") }
+            TopAppBar(title = { Text(t(R.string.ui_94871b34ad)) }, navigationIcon = {
+                IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, t(R.string.ui_7b31a9fc48)) }
             }, actions = {
                 TextButton(onClick = {
                     try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL))) }
                     catch (_: Exception) { android.widget.Toast.makeText(context, BuildConfig.PRIVACY_POLICY_URL, android.widget.Toast.LENGTH_LONG).show() }
-                }) { Text("Web'de aç") }
+                }) { Text(t(R.string.ui_63aafe16e6)) }
             })
         }) { padding ->
             val policy = html

@@ -23,8 +23,8 @@ android {
         applicationId = "com.pevuPDF"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.9.0"
+        versionCode = 10
+        versionName = "0.10.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEVELOPER_NAME", quoted(releaseMetadata.getProperty("developerName")))
         buildConfigField("String", "SUPPORT_EMAIL", quoted(releaseMetadata.getProperty("supportEmail")))
@@ -53,6 +53,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true; buildConfig = true }
+    // Both supported languages must be available offline after a Play install.
+    bundle { language { enableSplit = false } }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     sourceSets.getByName("main").assets.srcDir(rootProject.file("play-store/site/dist"))
 }

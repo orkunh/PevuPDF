@@ -1,5 +1,8 @@
 package com.pevuPDF.data
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.font.PDType0Font
@@ -26,7 +29,7 @@ fun pdfPoint(point: PagePoint, width: Float, height: Float, rotation: Int): Page
 }
 
 fun validatePageOrder(order: List<Int>, count: Int) {
-    require(order.size == count && order.toSet() == (0 until count).toSet()) { "Geçersiz sayfa sırası" }
+    require(order.size == count && order.toSet() == (0 until count).toSet()) { t(R.string.ui_5fd54c3d7e) }
 }
 
 internal fun reorderDocument(document: PDDocument, order: List<Int>) {
@@ -35,7 +38,7 @@ internal fun reorderDocument(document: PDDocument, order: List<Int>) {
 }
 
 internal fun organizeDocument(document: PDDocument, order: List<Int>, rotations: Map<Int, Int>) {
-    require(order.isNotEmpty() && order.distinct().size == order.size && order.all { it in 0 until document.numberOfPages }) { "Geçersiz sayfa seçimi" }
+    require(order.isNotEmpty() && order.distinct().size == order.size && order.all { it in 0 until document.numberOfPages }) { t(R.string.ui_bc6c50ea39) }
     val pages = order.map { index -> document.getPage(index).apply {
         // Resolve inherited values before removing the original /Parent chain.
         mediaBox = mediaBox
@@ -78,7 +81,7 @@ internal fun markDocument(document: PDDocument, index: Int, marks: List<PageMark
     }
     val font = if (marks.any { it.tool == MarkTool.TEXT }) {
         val fontFile = listOf("/system/fonts/Roboto-Regular.ttf", "/system/fonts/NotoSans-Regular.ttf")
-            .map(::File).firstOrNull { it.isFile } ?: throw PdfException("Metin için cihaz yazı tipi bulunamadı")
+            .map(::File).firstOrNull { it.isFile } ?: throw PdfException(t(R.string.ui_d84be8f569))
         PDType0Font.load(document, fontFile)
     } else null
     PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true).use { stream ->

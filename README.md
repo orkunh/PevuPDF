@@ -1,4 +1,6 @@
-# Pevu PDF v0.9.0
+# Pevu PDF v0.10.0
+
+Türkçe ve İngilizce arayüz, Sistem/Türkçe/English dil seçimi, çevrimdışı rehber ve destek/mağaza kısayolları vardır. Başka uygulamalardan PDF paylaşarak açabilir veya birden fazla PDF birleştirebilirsiniz. [CepRapor karşılaştırması](docs/CEPRAPOR-COMPARISON.md) uygulanan geliştirmeleri ve dil kapsamını açıklar.
 
 > İnceleme bulguları, doğrulama durumu ve geliştirme sırası için [INCELEME.md](INCELEME.md) dosyasına bakın.
 

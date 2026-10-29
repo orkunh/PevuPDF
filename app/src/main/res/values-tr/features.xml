@@ -1,0 +1,25 @@
+<resources>
+    <string name="language_label">Dil: %1$s</string>
+    <string name="system_language">Sistemi izle</string>
+    <string name="app_language">Uygulama dili</string>
+    <string name="user_guide">Kullanım rehberi</string>
+    <string name="contact_support">Destek ile iletişim</string>
+    <string name="rate_app">Pevu PDF uygulamasını değerlendir</string>
+    <string name="store_updates">Google Play güncellemeleri</string>
+    <string name="about_app">Pevu PDF hakkında</string>
+    <string name="close_action">Kapat</string>
+    <string name="no_external_app">Bu bağlantıyı açabilecek uygun bir uygulama yüklü değil.</string>
+    <string name="support_draft">Merhaba,\n\nYardım istediğim konu:\n\n\nPevu PDF %1$s · Android API %2$d\nLütfen gizli belgeler veya PDF parolaları eklemeyin.</string>
+    <string name="guide_open_title">1. Belge açma ve bulma</string>
+    <string name="guide_open_body">PDF aç ile sistem dosya seçicisinden bir belge seçin. Başka bir uygulamadan Pevu PDF uygulamasına PDF paylaşabilirsiniz. Son kullanılanlar ve favoriler, belgelere yeniden ulaşmanızı sağlar.</string>
+    <string name="guide_edit_title">2. Çalışma kopyasını düzenleme</string>
+    <string name="guide_edit_body">Görüntüleyicide Düzenle, Yorum, İmzala ve Sayfalar araçlarını kullanın. Sayfa küçük resmine basılı tutup sürükleyerek sıralayın. Araç değiştirmeden önce paneldeki değişiklikleri uygulayın. İşaretler sayfa içeriğine işlenir. Geri al ve ileri al, açık oturumda çalışır.</string>
+    <string name="guide_save_title">3. Kaydetme ve devam etme</string>
+    <string name="guide_save_body">Farklı kaydet, düzenlediğiniz kopyayı seçtiğiniz konuma aktarır. Orijinal dosya değişmez. Özel kurtarma kopyası kesinti sonrasında devam etmenize yardımcı olur. Paylaşma ve yazdırma güncel belgeyi kullanır.</string>
+    <string name="guide_password_title">4. Kopyayı koruma</string>
+    <string name="guide_password_body">Parolalı kaydet, açılış parolası isteyen PDF oluşturur. Parolası açılmış belgeyi normal Farklı kaydet ile kaydetmek parolasız kopya üretir. Parolalar saklanmaz; güvenli bir yerde tutun.</string>
+    <string name="guide_ocr_title">5. Metin tanıma ve dışa aktarma</string>
+    <string name="guide_ocr_body">OCR, açık sayfayı gömülü Latin metin modeliyle cihazda işler. Sonucu kullanmadan önce kontrol edin. Tüm yazı sistemleri desteklenmez. Dışa aktarma araçları sayfa görselleri, ZIP veya belge metni kaydedebilir.</string>
+    <string name="about_description">Yerel işleme, sayfa araçları, görsel imza ve metin tanıma sunan belge okuyucu ve düzenleyici. Hesap ve reklam yoktur.</string>
+    <string name="about_libraries">Android Jetpack Compose, PDFBox Android (Apache 2.0), Bouncy Castle ve Google ML Kit ile hazırlanmıştır. Çizilen imza görsel işarettir; sertifikalı dijital imza değildir.</string>
+</resources>

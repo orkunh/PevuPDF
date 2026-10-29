@@ -41,3 +41,11 @@
 ### Henüz yok (arayüzde "Yakında" olarak işaretli)
 Sıkıştırma, dönüştürme, imza, parola/şifreleme, OCR, belge içi metin arama, metin/çizim/şekil/görsel ekleme,
 sayfa sıralama, PDF bölme, PdfCraft upstream entegrasyonu.
+# 0.10.0
+
+- CepRapor karşılaştırmasıyla Türkçe/İngilizce kaynak sistemi ve uygulama dili seçimi eklendi.
+- İşlem, hata, sayfa ve OCR mesajları dahil 285 metin yerelleştirildi; tarih ve dosya adı sıralaması seçilen dili izler.
+- Kaydırılabilir ayarlar; çevrimdışı kullanım rehberi, destek e-postası, hakkında, değerlendirme ve mağaza güncelleme bağlantıları eklendi.
+- Başka uygulamalardan tek veya çoklu PDF paylaşımı kabul edilir.
+- Dosya ızgarası tablet genişliğine ve büyük yazıya uyarlanır; düzenleme araç çubuğu yatay kaydırılabilir.
+- Dil kaynaklarının eşitliği ve format parametreleri için otomatik kontrol, Android dil ve paylaşım testleri eklendi.

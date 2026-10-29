@@ -131,7 +131,7 @@ class PdfWorkflowTest {
         val zip = utilities.exportImages(pdf)
         java.util.zip.ZipFile(zip).use { archive ->
             assertEquals(2, archive.size())
-            assertNotNull(archive.getEntry("Sayfa-0001.png"))
+            assertNotNull(archive.getEntry("Page-0001.png"))
         }
         val compressed = utilities.compress(pdf, CompressionLevel.STRONG)
         assertTrue(compressed.after <= compressed.before)

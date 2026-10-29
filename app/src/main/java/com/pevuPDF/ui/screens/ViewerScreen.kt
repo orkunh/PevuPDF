@@ -1,5 +1,8 @@
 package com.pevuPDF.ui.screens
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -82,15 +85,15 @@ private class FilePrintAdapter(private val file: File, private val name: String,
                 if (signal?.isCanceled == true) { main.post { callback.onWriteCancelled() }; return@thread }
                 val requested = pages ?: arrayOf(PageRange.ALL_PAGES)
                 val selected = printPageIndices(requested.map { it.start to it.end }, count)
-                if (selected.isEmpty()) throw java.io.IOException("Yazdırılacak sayfa seçilmedi")
+                if (selected.isEmpty()) throw java.io.IOException(t(R.string.ui_e3c2554a65))
                 ParcelFileDescriptor.AutoCloseOutputStream(dest).use { target ->
                     val output = object : java.io.FilterOutputStream(target) {
                         override fun write(bytes: ByteArray, offset: Int, length: Int) {
-                            if (signal?.isCanceled == true) throw java.io.IOException("İptal edildi")
+                            if (signal?.isCanceled == true) throw java.io.IOException(t(R.string.ui_dbd417da03))
                             out.write(bytes, offset, length)
                         }
                         override fun write(value: Int) {
-                            if (signal?.isCanceled == true) throw java.io.IOException("İptal edildi")
+                            if (signal?.isCanceled == true) throw java.io.IOException(t(R.string.ui_dbd417da03))
                             out.write(value)
                         }
                     }
@@ -186,27 +189,27 @@ fun ViewerScreen(
                 title = { Text(doc.name + if (doc.modified) " •" else "", maxLines = 1, style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = {
                     IconButton(onClick = { if (doc.modified) confirmClose = true else onClose() }) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Geri")
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, t(R.string.ui_b68a3150ea))
                     }
                 },
                 actions = {
-                    IconButton(onClick = { search = true }) { Icon(Icons.Outlined.Search, "Belgede ara") }
-                    IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, "Paylaş") }
+                    IconButton(onClick = { search = true }) { Icon(Icons.Outlined.Search, t(R.string.ui_1f5868f9cd)) }
+                    IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, t(R.string.ui_03b721bb2e)) }
                     Box {
-                        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, "Daha fazla") }
+                        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, t(R.string.ui_f67dab5076)) }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            listOf(6 to "PDF sıkıştır", 7 to "Parolalı kaydet", 8 to "PNG / ZIP / Metin", 9 to "Metin tanı (OCR)").forEach { (kind, title) ->
+                            listOf(6 to t(R.string.ui_062116b585), 7 to t(R.string.ui_9ed716d93c), 8 to t(R.string.ui_aaa311b22e), 9 to t(R.string.ui_19b51ed9b7)).forEach { (kind, title) ->
                                 DropdownMenuItem(text = { Text(title) }, onClick = { menu = false; utility = kind })
                             }
-                            DropdownMenuItem(text = { Text("Sayfaya git") }, leadingIcon = { Icon(Icons.Outlined.Pin, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_69e3ac96eb)) }, leadingIcon = { Icon(Icons.Outlined.Pin, null) },
                                 onClick = { menu = false; showGoto = true })
-                            DropdownMenuItem(text = { Text("Küçük resimler ve sayfalar") }, leadingIcon = { Icon(Icons.Outlined.GridView, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_8851de50ff)) }, leadingIcon = { Icon(Icons.Outlined.GridView, null) },
                                 onClick = { menu = false; showThumbs = true })
-                            DropdownMenuItem(text = { Text("Farklı kaydet") }, leadingIcon = { Icon(Icons.Outlined.SaveAlt, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_458d4375e7)) }, leadingIcon = { Icon(Icons.Outlined.SaveAlt, null) },
                                 onClick = { menu = false; onSaveAs() })
-                            DropdownMenuItem(text = { Text("Paylaş") }, leadingIcon = { Icon(Icons.Outlined.Share, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_03b721bb2e)) }, leadingIcon = { Icon(Icons.Outlined.Share, null) },
                                 onClick = { menu = false; onShare() })
-                            DropdownMenuItem(text = { Text("Yazdır") }, leadingIcon = { Icon(Icons.Outlined.Print, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_9b13de85b6)) }, leadingIcon = { Icon(Icons.Outlined.Print, null) },
                                 onClick = {
                                     menu = false
                                     scope.launch {
@@ -221,22 +224,22 @@ fun ViewerScreen(
                                             pm.print(doc.name, FilePrintAdapter(snapshot, doc.name, doc.pageCount), null)
                                         } catch (e: Exception) {
                                             snapshot?.delete()
-                                            android.widget.Toast.makeText(ctx, "Yazdırma hazırlanamadı", android.widget.Toast.LENGTH_LONG).show()
+                                            android.widget.Toast.makeText(ctx, t(R.string.ui_e0073e70bc), android.widget.Toast.LENGTH_LONG).show()
                                         }
                                     }
                                 })
-                            DropdownMenuItem(text = { Text("Tam ekran") }, leadingIcon = { Icon(Icons.Outlined.Fullscreen, null) },
+                            DropdownMenuItem(text = { Text(t(R.string.ui_dd2215475a)) }, leadingIcon = { Icon(Icons.Outlined.Fullscreen, null) },
                                 onClick = { menu = false; onFullscreen(true) })
                         }
                     }
                 },
             )
                 Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (doc.modified) "Kaydedilmemiş değişiklikler" else "Cihazınızdaki çalışma kopyası", Modifier.weight(1f), fontSize = androidx.compose.ui.unit.TextUnit.Unspecified,
+                    Text(if (doc.modified) t(R.string.ui_688beea357) else t(R.string.ui_df4d371b79), Modifier.weight(1f), fontSize = androidx.compose.ui.unit.TextUnit.Unspecified,
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    IconButton(onClick = { onUndo(current) }, enabled = canUndo, modifier = Modifier.size(40.dp)) { Icon(Icons.AutoMirrored.Outlined.Undo, "Geri al", Modifier.size(20.dp),
+                    IconButton(onClick = { onUndo(current) }, enabled = canUndo, modifier = Modifier.size(40.dp)) { Icon(Icons.AutoMirrored.Outlined.Undo, t(R.string.ui_6b65f1920b), Modifier.size(20.dp),
                         tint = if (canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline.copy(alpha = .5f)) }
-                    IconButton(onClick = { onRedo(current) }, enabled = canRedo, modifier = Modifier.size(40.dp)) { Icon(Icons.AutoMirrored.Outlined.Redo, "İleri al", Modifier.size(20.dp),
+                    IconButton(onClick = { onRedo(current) }, enabled = canRedo, modifier = Modifier.size(40.dp)) { Icon(Icons.AutoMirrored.Outlined.Redo, t(R.string.ui_87435ac2bb), Modifier.size(20.dp),
                         tint = if (canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline.copy(alpha = .5f)) }
                 }
             }
@@ -245,20 +248,20 @@ fun ViewerScreen(
             if (!fullscreen) Surface(shadowElevation = 8.dp) {
                 Column(Modifier.navigationBarsPadding()) {
                     if (editing) {
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                            ToolButton(Icons.Outlined.RotateRight, "Döndür") { onRotate(current) }
-                            ToolButton(Icons.Outlined.DeleteOutline, "Sil", doc.pageCount > 1) { confirmDelete = true }
-                            ToolButton(Icons.Outlined.ContentCut, "Ayır") { onExtract(current) }
-                            ToolButton(Icons.Outlined.NoteAdd, "PDF ekle", onClick = onAppend)
-                            ToolButton(Icons.Outlined.TextFields, "Metin ekle") { annotate(MarkTool.TEXT) }
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            ToolButton(Icons.Outlined.RotateRight, t(R.string.ui_b7b08d2989)) { onRotate(current) }
+                            ToolButton(Icons.Outlined.DeleteOutline, t(R.string.ui_f698e9b40f), doc.pageCount > 1) { confirmDelete = true }
+                            ToolButton(Icons.Outlined.ContentCut, t(R.string.ui_69ac3e797f)) { onExtract(current) }
+                            ToolButton(Icons.Outlined.NoteAdd, t(R.string.ui_7cc754e67f), onClick = onAppend)
+                            ToolButton(Icons.Outlined.TextFields, t(R.string.ui_06455df7d3)) { annotate(MarkTool.TEXT) }
                         }
                         HorizontalDivider(Modifier.padding(top = 8.dp))
                     }
                     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        ToolButton(Icons.Outlined.Edit, "Düzenle") { editing = !editing }
-                        ToolButton(Icons.Outlined.ChatBubbleOutline, "Yorum") { annotate(MarkTool.PEN) }
-                        ToolButton(Icons.Outlined.Draw, "İmzala") { annotate(MarkTool.SIGNATURE) }
-                        ToolButton(Icons.Outlined.GridView, "Sayfalar") { showThumbs = true }
+                        ToolButton(Icons.Outlined.Edit, t(R.string.ui_ea33b58c1d)) { editing = !editing }
+                        ToolButton(Icons.Outlined.ChatBubbleOutline, t(R.string.ui_cb7396adae)) { annotate(MarkTool.PEN) }
+                        ToolButton(Icons.Outlined.Draw, t(R.string.ui_4c66a23b7b)) { annotate(MarkTool.SIGNATURE) }
+                        ToolButton(Icons.Outlined.GridView, t(R.string.ui_e4fe8d0e28)) { showThumbs = true }
                     }
                 }
             }
@@ -307,16 +310,16 @@ fun ViewerScreen(
                 shape = RoundedCornerShape(50), color = Color(0xCC202124),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { scale = (scale / 1.25f).coerceIn(0.5f, 4f) }, Modifier.size(36.dp)) { Icon(Icons.Outlined.Remove, "Uzaklaştır", tint = Color.White, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { scale = (scale / 1.25f).coerceIn(0.5f, 4f) }, Modifier.size(36.dp)) { Icon(Icons.Outlined.Remove, t(R.string.ui_2e4fb0e294), tint = Color.White, modifier = Modifier.size(18.dp)) }
                     Text("${current + 1} / ${doc.pageCount}", color = Color.White,
                         modifier = Modifier.clickable { showGoto = true }.padding(horizontal = 8.dp, vertical = 6.dp))
-                    IconButton(onClick = { scale = (scale * 1.25f).coerceIn(0.5f, 4f) }, Modifier.size(36.dp)) { Icon(Icons.Outlined.Add, "Yakınlaştır", tint = Color.White, modifier = Modifier.size(18.dp)) }
-                    IconButton(onClick = { scale = 1f }, Modifier.size(36.dp)) { Icon(Icons.Outlined.FitScreen, "Genişliğe sığdır", tint = Color.White, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { scale = (scale * 1.25f).coerceIn(0.5f, 4f) }, Modifier.size(36.dp)) { Icon(Icons.Outlined.Add, t(R.string.ui_c265542277), tint = Color.White, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { scale = 1f }, Modifier.size(36.dp)) { Icon(Icons.Outlined.FitScreen, t(R.string.ui_cd925c955c), tint = Color.White, modifier = Modifier.size(18.dp)) }
                 }
             }
             if (fullscreen) {
                 IconButton(onClick = { onFullscreen(false) }, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                    Icon(Icons.Outlined.FullscreenExit, "Tam ekrandan çık", tint = Color.White,
+                    Icon(Icons.Outlined.FullscreenExit, t(R.string.ui_add5ccaf83), tint = Color.White,
                         modifier = Modifier.background(Color(0x99202124), RoundedCornerShape(50)).padding(6.dp))
                 }
             }
@@ -339,34 +342,34 @@ fun ViewerScreen(
         }
         AlertDialog(
             onDismissRequest = { showGoto = false },
-            title = { Text("Sayfaya git") },
+            title = { Text(t(R.string.ui_69e3ac96eb)) },
             text = {
                 OutlinedTextField(text, { text = it.filter(Char::isDigit).take(6) }, singleLine = true,
                     label = { Text("1 – ${doc.pageCount}") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             },
-            confirmButton = { TextButton(onClick = { go() }) { Text("Git") } },
-            dismissButton = { TextButton(onClick = { showGoto = false }) { Text("Vazgeç") } },
+            confirmButton = { TextButton(onClick = { go() }) { Text(t(R.string.ui_b949c922b6)) } },
+            dismissButton = { TextButton(onClick = { showGoto = false }) { Text(t(R.string.ui_39a8d28c1c)) } },
         )
     }
 
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("${current + 1}. sayfa silinsin mi?") },
-            text = { Text("Sayfa açık belgeden kaldırılır. Orijinal dosyanız değişmez; yeni belgeyi kaydettiğinizde yeni dosya oluşur.") },
-            confirmButton = { TextButton(onClick = { confirmDelete = false; onDelete(current) }) { Text("Sil") } },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Vazgeç") } },
+            title = { Text(t(R.string.delete_page_question, current + 1)) },
+            text = { Text(t(R.string.ui_99cb49658c)) },
+            confirmButton = { TextButton(onClick = { confirmDelete = false; onDelete(current) }) { Text(t(R.string.ui_f698e9b40f)) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(t(R.string.ui_39a8d28c1c)) } },
         )
     }
 
     if (confirmClose) {
         AlertDialog(
             onDismissRequest = { confirmClose = false },
-            title = { Text("Kaydedilmemiş değişiklikler var") },
-            text = { Text("Kapatırsanız yapılan düzenlemeler kaybolur.") },
-            confirmButton = { TextButton(onClick = { confirmClose = false; onSaveAs() }) { Text("Farklı kaydet") } },
-            dismissButton = { TextButton(onClick = { confirmClose = false; onClose() }) { Text("Kapat") } },
+            title = { Text(t(R.string.ui_56792bc45e)) },
+            text = { Text(t(R.string.ui_4ce2587803)) },
+            confirmButton = { TextButton(onClick = { confirmClose = false; onSaveAs() }) { Text(t(R.string.ui_458d4375e7)) } },
+            dismissButton = { TextButton(onClick = { confirmClose = false; onClose() }) { Text(t(R.string.ui_7b31a9fc48)) } },
         )
     }
 }
@@ -388,7 +391,7 @@ private fun PageBitmap(renderer: PageRenderer, index: Int, widthPx: Int, showPro
             catch (e: Exception) { failed = true; bmp } catch (_: OutOfMemoryError) { failed = true; bmp }
     }
     val image = remember(bmp) { bmp?.asImageBitmap() }
-    if (image != null) Image(image, "Sayfa ${index + 1}", Modifier.fillMaxSize())
-    else if (failed) Text("Sayfa yüklenemedi. Uzaklaştırıp yeniden deneyin.", color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
+    if (image != null) Image(image, t(R.string.page_number, index + 1), Modifier.fillMaxSize())
+    else if (failed) Text(t(R.string.ui_f221ddfa55), color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
     else if (showProgress) CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp)
 }

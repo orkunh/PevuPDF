@@ -1,5 +1,8 @@
 package com.pevuPDF.data
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -53,13 +56,13 @@ class PdfUtilities(private val context: Context) {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw PdfException("Görsel okunamadı")
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw PdfException(t(R.string.ui_a8a333d316))
         val options = BitmapFactory.Options().apply {
             inSampleSize = 1
             while (bounds.outWidth / inSampleSize > 2400 || bounds.outHeight / inSampleSize > 2400) inSampleSize *= 2
         }
         val bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-            ?: throw PdfException("Görsel açılamadı")
+            ?: throw PdfException(t(R.string.ui_ac3f4b2d98))
         val orientation = try { resolver.openInputStream(uri)?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) } } catch (_: Exception) { null }
         val matrix = Matrix().apply {
             when (orientation) {
@@ -82,7 +85,7 @@ class PdfUtilities(private val context: Context) {
     }
 
     suspend fun imagesToPdf(uris: List<Uri>, options: ImagePdfOptions): File = withContext(Dispatchers.IO) {
-        require(uris.isNotEmpty() && uris.size <= 100) { "1–100 görsel seçin" }
+        require(uris.isNotEmpty() && uris.size <= 100) { t(R.string.ui_f1fc079c1b) }
         val out = output("pdf")
         try {
             PDDocument(memory).use { document ->
@@ -139,7 +142,7 @@ class PdfUtilities(private val context: Context) {
     }
 
     suspend fun encrypt(source: File, password: String): File = withContext(Dispatchers.IO) {
-        require(password.length >= 4) { "Parola en az 4 karakter olmalı" }
+        require(password.length >= 4) { t(R.string.ui_f883cb5b88) }
         val out = output("pdf")
         try {
             PDDocument.load(source, memory).use { document ->
@@ -169,7 +172,7 @@ class PdfUtilities(private val context: Context) {
                 ZipOutputStream(out.outputStream().buffered()).use { zip ->
                     for (page in 0 until renderer.pageCount) {
                         coroutineContext.ensureActive()
-                        zip.putNextEntry(ZipEntry("Sayfa-${(page + 1).toString().padStart(4, '0')}.png"))
+                    zip.putNextEntry(ZipEntry("Page-${(page + 1).toString().padStart(4, '0')}.png"))
                         check(renderer.render(page, 1600).compress(Bitmap.CompressFormat.PNG, 100, zip))
                         zip.closeEntry()
                         renderer.clearCache()

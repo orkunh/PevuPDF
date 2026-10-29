@@ -1,5 +1,9 @@
 package com.pevuPDF.ui
 
+
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
@@ -71,7 +75,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _events = Channel<UiEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
-    /** "Sayfayı ayır" sonucu: kullanıcı kaydetme konumu seçene kadar bekler. */
+    /** t(R.string.ui_b14d4acbe4) sonucu: kullanıcı kaydetme konumu seçene kadar bekler. */
     private var pendingExport: File? = null
     private data class Snapshot(val file: File, val name: String, val page: Int)
     private val undo = mutableListOf<Snapshot>()
@@ -86,7 +90,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun restoreSession() = launchBusy("Çalışma kurtarılıyor…") {
+    fun restoreSession() = launchBusy(t(R.string.ui_2f18555320)) {
         val saved = _state.value.recovery ?: return@launchBusy
         val file = repo.restoreCopy(saved.file)
         val renderer = try { repo.openRenderer(file) } catch (error: Throwable) { file.delete(); throw error }
@@ -94,7 +98,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(recovery = null, viewerTool = 0) }
     }
 
-    fun discardRecovery() = launchBusy("Çalışma temizleniyor…") {
+    fun discardRecovery() = launchBusy(t(R.string.ui_29d1e90d42)) {
         session.clear()
         _state.update { it.copy(recovery = null) }
     }
@@ -140,16 +144,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: PdfException) {
-                say(e.message ?: "İşlem başarısız")
+                say(e.message ?: t(R.string.ui_5479a09a0d))
             } catch (e: OutOfMemoryError) {
-                say("Bellek yetersiz. Daha küçük bir dosya deneyin.")
+                say(t(R.string.ui_5e0d22141e))
             } catch (e: Exception) {
-                say(e.localizedMessage ?: "İşlem başarısız")
+                say(e.localizedMessage ?: t(R.string.ui_5479a09a0d))
             } finally {
                 try {
                     _state.value.doc?.let { session.save(it.file, it.name, it.startPage, it.modified) }
                 } catch (e: CancellationException) { throw e }
-                catch (_: Exception) { say("Otomatik kurtarma kopyası yazılamadı. Belgenizi Farklı kaydet ile kaydedin.") }
+                catch (_: Exception) { say(t(R.string.ui_ccb33c7cd8)) }
                 finally { _state.update { it.copy(busy = null) } }
             }
         }
@@ -173,7 +177,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         publishHistory()
     }
 
-    private fun navigateHistory(back: Boolean, page: Int) = launchBusy(if (back) "Geri alınıyor…" else "İleri alınıyor…") {
+    private fun navigateHistory(back: Boolean, page: Int) = launchBusy(if (back) t(R.string.ui_7d7febf0ba) else t(R.string.ui_430bbb824b)) {
         val from = if (back) undo else redo
         val to = if (back) redo else undo
         val current = _state.value.doc ?: return@launchBusy
@@ -193,7 +197,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Açma ----
 
-    fun open(uri: Uri, password: String = "") = launchBusy("PDF açılıyor…") {
+    fun open(uri: Uri, password: String = "") = launchBusy(t(R.string.ui_5a2767a6b4)) {
         repo.persistRead(uri)
         val meta = withContext(Dispatchers.IO) { repo.queryMeta(uri) }
         val file = try { repo.importToWork(uri, password) } catch (_: PasswordRequiredException) {
@@ -217,7 +221,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(recents = updated) }
     }
 
-    fun closeDoc() = launchBusy("Belge kapatılıyor…") {
+    fun closeDoc() = launchBusy(t(R.string.ui_0b32b475e2)) {
         pendingExport?.delete(); pendingExport = null
         replaceDoc(null)
         session.clear()
@@ -234,67 +238,67 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             startPage = page.coerceIn(0, (r.pageCount - 1).coerceAtLeast(0))), recordHistory = true)
     }
 
-    fun rotatePage(page: Int) = edit("Sayfa döndürülüyor…", page) { repo.rotate(it, page) }
+    fun rotatePage(page: Int) = edit(t(R.string.ui_8f23519069), page) { repo.rotate(it, page) }
 
-    fun reorderPages(order: List<Int>) = edit("Sayfalar sıralanıyor…", 0) { repo.reorder(it, order) }
-    fun organizePages(order: List<Int>, rotations: Map<Int, Int>) = edit("Sayfalar düzenleniyor…", 0) { repo.organize(it, order, rotations) }
-    fun exportPages(order: List<Int>, rotations: Map<Int, Int>) = launchBusy("Sayfalar ayrılıyor…") {
+    fun reorderPages(order: List<Int>) = edit(t(R.string.ui_e174786f50), 0) { repo.reorder(it, order) }
+    fun organizePages(order: List<Int>, rotations: Map<Int, Int>) = edit(t(R.string.ui_8f2855327b), 0) { repo.organize(it, order, rotations) }
+    fun exportPages(order: List<Int>, rotations: Map<Int, Int>) = launchBusy(t(R.string.ui_ec462b5c74)) {
         val d = _state.value.doc ?: return@launchBusy
         pendingExport?.delete()
         pendingExport = repo.organize(d.file, order, rotations)
-        _events.trySend(UiEvent.RequestSave("Seçili-sayfalar-${d.name}"))
+        _events.trySend(UiEvent.RequestSave(t(R.string.extracted_filename, d.name)))
     }
-    fun rotatePages(pages: Set<Int>) = edit("Sayfalar döndürülüyor…", pages.minOrNull() ?: 0) { repo.rotatePages(it, pages) }
-    fun deletePages(pages: Set<Int>) = edit("Sayfalar siliniyor…", pages.minOrNull() ?: 0) { repo.deletePages(it, pages) }
-    fun annotate(page: Int, marks: List<PageMark>) = edit("İşaretler uygulanıyor…", page) { repo.annotate(it, page, marks) }
+    fun rotatePages(pages: Set<Int>) = edit(t(R.string.ui_2caa4fa115), pages.minOrNull() ?: 0) { repo.rotatePages(it, pages) }
+    fun deletePages(pages: Set<Int>) = edit(t(R.string.ui_f25287067e), pages.minOrNull() ?: 0) { repo.deletePages(it, pages) }
+    fun annotate(page: Int, marks: List<PageMark>) = edit(t(R.string.ui_ff65944483), page) { repo.annotate(it, page, marks) }
     suspend fun search(query: String): List<SearchHit> {
         val doc = _state.value.doc ?: return emptyList()
         return repo.search(doc.file, query)
     }
 
-    fun extractPages(pages: Set<Int>) = launchBusy("Sayfalar ayrılıyor…") {
+    fun extractPages(pages: Set<Int>) = launchBusy(t(R.string.ui_ec462b5c74)) {
         val d = _state.value.doc ?: return@launchBusy
         pendingExport?.delete()
         pendingExport = repo.extractPages(d.file, pages)
-        _events.trySend(UiEvent.RequestSave("Seçili-sayfalar-${d.name}"))
+        _events.trySend(UiEvent.RequestSave(t(R.string.extracted_filename, d.name)))
     }
 
     fun deletePage(page: Int) {
         val d = _state.value.doc ?: return
-        if (d.pageCount <= 1) return say("Son sayfa silinemez")
-        edit("Sayfa siliniyor…", page) { repo.delete(it, page) }
+        if (d.pageCount <= 1) return say(t(R.string.ui_6cad6580ff))
+        edit(t(R.string.ui_9442192d2a), page) { repo.delete(it, page) }
     }
 
-    fun appendPdf(uri: Uri) = launchBusy("PDF ekleniyor…") {
+    fun appendPdf(uri: Uri) = launchBusy(t(R.string.ui_a6b6620e6a)) {
         val d = _state.value.doc ?: return@launchBusy
         val extra = repo.importToWork(uri)
         val merged = try { repo.merge(listOf(d.file, extra)) } finally { extra.delete() }
         val r = try { repo.openRenderer(merged) } catch (e: Throwable) { merged.delete(); throw e }
         replaceDoc(d.copy(file = merged, renderer = r, version = d.version + 1, modified = true, startPage = d.pageCount), recordHistory = true)
-        say("PDF eklendi. Kaydetmeyi unutmayın.")
+        say(t(R.string.ui_89f22e3923))
     }
 
     fun merge(uris: List<Uri>) {
         if (uris.isEmpty()) return
-        if (uris.size < 2) return say("Birleştirmek için en az iki PDF seçin")
-        launchBusy("PDF'ler birleştiriliyor…") {
+        if (uris.size < 2) return say(t(R.string.ui_97e6c14d7d))
+        launchBusy(t(R.string.ui_cc9552da69)) {
             val temps = mutableListOf<File>()
             try {
                 uris.forEach { temps += repo.importToWork(it) }
                 val merged = repo.merge(temps)
                 val r = try { repo.openRenderer(merged) } catch (e: Throwable) { merged.delete(); throw e }
-                replaceDoc(DocState(merged, "Birleştirilmiş.pdf", r, modified = true))
+                replaceDoc(DocState(merged, t(R.string.ui_abace590cf), r, modified = true))
             } finally {
                 temps.forEach { it.delete() }
             }
         }
     }
 
-    fun extractPage(page: Int) = launchBusy("Sayfa çıkarılıyor…") {
+    fun extractPage(page: Int) = launchBusy(t(R.string.ui_d8b020ebf6)) {
         val d = _state.value.doc ?: return@launchBusy
         pendingExport?.delete()
         pendingExport = repo.extract(d.file, page)
-        _events.trySend(UiEvent.RequestSave("Sayfa-${page + 1}-${d.name}"))
+        _events.trySend(UiEvent.RequestSave(t(R.string.page_filename, page + 1, d.name)))
     }
 
     // ---- Kaydetme / paylaşma ----
@@ -304,10 +308,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val d = _state.value.doc ?: return
         pendingExport?.delete(); pendingExport = null
         val n = d.name
-        _events.trySend(UiEvent.RequestSave(if (d.modified) "Düzenlenmiş-$n" else n))
+        _events.trySend(UiEvent.RequestSave(if (d.modified) t(R.string.edited_filename, n) else n))
     }
 
-    fun saveTo(uri: Uri) = launchBusy("Kaydediliyor…") {
+    fun saveTo(uri: Uri) = launchBusy(t(R.string.ui_dd292f855c)) {
         val export = pendingExport
         val d = _state.value.doc
         val src = export ?: d?.file ?: return@launchBusy
@@ -320,7 +324,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val meta = withContext(Dispatchers.IO) { repo.queryMeta(uri) }
             touchRecent(RecentFile(uri.toString(), meta.name, meta.size, System.currentTimeMillis()))
         }
-        say("PDF kaydedildi")
+        say(t(R.string.ui_94cea5288e))
     }
 
     fun cancelSave() { pendingExport?.delete(); pendingExport = null }
@@ -331,58 +335,58 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _events.send(UiEvent.RequestSave(name, mime))
     }
 
-    fun createFromImages(uris: List<Uri>, options: ImagePdfOptions) = launchBusy("Görseller PDF'ye dönüştürülüyor…") {
+    fun createFromImages(uris: List<Uri>, options: ImagePdfOptions) = launchBusy(t(R.string.ui_0f35c4fb73)) {
         val file = utilities.imagesToPdf(uris, options)
         val work = try { repo.restoreCopy(file) } finally { file.delete() }
         val renderer = try { repo.openRenderer(work) } catch (error: Throwable) { work.delete(); throw error }
-        replaceDoc(DocState(work, "Görseller.pdf", renderer, modified = true))
+        replaceDoc(DocState(work, t(R.string.ui_888bcbabeb), renderer, modified = true))
         _state.update { it.copy(viewerTool = 0, recovery = null) }
     }
 
-    fun compress(level: CompressionLevel) = edit("PDF sıkıştırılıyor…", _state.value.doc?.startPage ?: 0) { source ->
+    fun compress(level: CompressionLevel) = edit(t(R.string.ui_6411276c34), _state.value.doc?.startPage ?: 0) { source ->
         val result = utilities.compress(source, level)
         val work = try { repo.restoreCopy(result.file) } finally { result.file.delete() }
         val difference = result.before - result.after
-        say(if (difference > 0) "Dosya boyutu %${difference * 100 / result.before} azaltıldı" else "Bu PDF zaten küçük; boyut artışı önlendi")
+        say(if (difference > 0) t(R.string.size_reduced, difference * 100 / result.before) else t(R.string.ui_c94832dfb7))
         work
     }
 
-    fun exportProtected(password: String) = launchBusy("Parolalı kopya hazırlanıyor…") {
+    fun exportProtected(password: String) = launchBusy(t(R.string.ui_a5b5d0b1d4)) {
         val doc = _state.value.doc ?: return@launchBusy
-        export(utilities.encrypt(doc.file, password), "Parolalı-${doc.name}", "application/pdf")
+        export(utilities.encrypt(doc.file, password), t(R.string.protected_filename, doc.name), "application/pdf")
     }
 
-    fun exportPng(page: Int) = launchBusy("Sayfa görsele dönüştürülüyor…") {
+    fun exportPng(page: Int) = launchBusy(t(R.string.ui_851db3c577)) {
         val doc = _state.value.doc ?: return@launchBusy
         export(utilities.exportPng(doc.file, page), "${doc.name.removeSuffix(".pdf")}-sayfa-${page + 1}.png", "image/png")
     }
 
-    fun exportImages() = launchBusy("Sayfalar ZIP olarak hazırlanıyor…") {
+    fun exportImages() = launchBusy(t(R.string.ui_73a2351741)) {
         val doc = _state.value.doc ?: return@launchBusy
-        export(utilities.exportImages(doc.file), "${doc.name.removeSuffix(".pdf")}-görseller.zip", "application/zip")
+        export(utilities.exportImages(doc.file), "${doc.name.removeSuffix(".pdf")}-images.zip", "application/zip")
     }
 
-    fun exportDocumentText() = launchBusy("Metin çıkarılıyor…") {
+    fun exportDocumentText() = launchBusy(t(R.string.ui_25adafa1b9)) {
         val doc = _state.value.doc ?: return@launchBusy
         export(utilities.exportText(doc.file), "${doc.name.removeSuffix(".pdf")}.txt", "text/plain")
     }
 
-    fun recognizeText(page: Int) = launchBusy("Sayfadaki metin tanınıyor…") {
+    fun recognizeText(page: Int) = launchBusy(t(R.string.ui_b2a359b922)) {
         val doc = _state.value.doc ?: return@launchBusy
         val text = utilities.ocr(doc.file, page)
-        _state.update { it.copy(textResult = TextResult("Sayfa ${page + 1} · OCR", text)) }
+        _state.update { it.copy(textResult = TextResult(t(R.string.ocr_page_title, page + 1), text)) }
     }
 
     fun dismissTextResult() { _state.update { it.copy(textResult = null) } }
-    fun saveRecognizedText() = launchBusy("Metin hazırlanıyor…") {
+    fun saveRecognizedText() = launchBusy(t(R.string.ui_db6140ef55)) {
         val result = _state.value.textResult ?: return@launchBusy
-        export(utilities.textFile(result.text), "Tanınan-metin.txt", "text/plain")
+        export(utilities.textFile(result.text), t(R.string.ui_3931a9e8b3), "text/plain")
         _state.update { it.copy(textResult = null) }
     }
 
     suspend fun prepareShare(): Uri? {
         val d = _state.value.doc ?: return null
-        return try { repo.prepareShare(d.file, d.name) } catch (e: Exception) { say("Paylaşım hazırlanamadı"); null }
+        return try { repo.prepareShare(d.file, d.name) } catch (e: Exception) { say(t(R.string.ui_946d3ea46b)); null }
     }
 
     // ---- Son kullanılanlar ----
@@ -393,7 +397,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun removeRecent(f: RecentFile) = updateRecents { list -> list.filter { it.uri != f.uri } }
 
-    fun clearRecentHistory() = launchBusy("Geçmiş temizleniyor…") {
+    fun clearRecentHistory() = launchBusy(t(R.string.ui_6e14ff06fa)) {
         withContext(Dispatchers.IO) {
             val resolver = getApplication<Application>().contentResolver
             resolver.persistedUriPermissions.forEach { permission ->
@@ -403,14 +407,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         updateRecents { emptyList() }
-        say("Geçmiş temizlendi. Dışa aktardığınız dosyalar silinmedi.")
+        say(t(R.string.ui_efda2fa5fc))
     }
 
     fun rename(f: RecentFile, newName: String) {
         val name = newName.trim().let { if (it.endsWith(".pdf", true)) it else "$it.pdf" }
         viewModelScope.launch {
             val newUri = repo.rename(Uri.parse(f.uri), name)
-            if (newUri == null) say("Bu konumdaki dosya yeniden adlandırılamadı")
+            if (newUri == null) say(t(R.string.ui_691256f9dd))
             else updateRecents { list -> list.map { if (it.uri == f.uri) it.copy(uri = newUri.toString(), name = name) else it } }
         }
     }

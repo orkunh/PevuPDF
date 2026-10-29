@@ -1,5 +1,8 @@
 package com.pevuPDF.data
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
@@ -53,7 +56,7 @@ class PageRenderer(val file: File) : Closeable {
         cache.get(key)?.let { return@withContext it }
         synchronized(lock) {
             cache.get(key)?.let { return@synchronized it }
-            check(!closed) { "Belge kapatıldı" }
+            check(!closed) { t(R.string.ui_664612f12c) }
             renderer.openPage(index).use { p ->
                 val (w, h) = boundedRenderSize(widthPx, p.height.toFloat() / p.width.coerceAtLeast(1))
                 val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)

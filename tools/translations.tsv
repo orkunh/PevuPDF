@@ -1,0 +1,240 @@
+Belge kapatıldı	Document closed
+Geçersiz sayfa sırası	Invalid page order
+Geçersiz sayfa seçimi	Invalid page selection
+Metin için cihaz yazı tipi bulunamadı	No device font found for text
+PDF parolası gerekli veya parola yanlış	A PDF password is required or the password is incorrect
+Farklı kaydet	Save as
+Dosya açılamadı	Could not open the file
+PDF hiç sayfa içermiyor	The PDF contains no pages
+Belge düzenlemeye izin vermiyor. Belge sahibinin parolasını kullanın.	This document does not allow editing. Use the owner password.
+Bu PDF parola korumalı. Şifreli PDF desteği sonraki sürümde eklenecek.	This PDF is password protected. Reopen it with its password.
+PDF bozuk veya desteklenmeyen biçimde	The PDF is damaged or its format is not supported
+PDF görüntülenemedi	Could not display the PDF
+En az bir sayfa kalmalı	Keep at least one page
+Birleştirmek için en az iki PDF gerekir	Select at least two PDFs to merge
+Hedef dosya yazılamadı	Could not write the destination file
+Görsel okunamadı	Could not read the image
+Görsel açılamadı	Could not open the image
+1–100 görsel seçin	Select 1–100 images
+Parola en az 4 karakter olmalı	Use a password with at least 4 characters
+Sayfayı ayır	Extract page
+Çalışma kurtarılıyor…	Recovering your work…
+Çalışma temizleniyor…	Discarding the recovery copy…
+İşlem başarısız	The operation failed
+Bellek yetersiz. Daha küçük bir dosya deneyin.	Not enough memory. Try a smaller file.
+Otomatik kurtarma kopyası yazılamadı. Belgenizi Farklı kaydet ile kaydedin.	Could not save the recovery copy. Save your document using Save as.
+Geri alınıyor…	Undoing…
+İleri alınıyor…	Redoing…
+PDF açılıyor…	Opening PDF…
+Belge kapatılıyor…	Closing document…
+Sayfa döndürülüyor…	Rotating page…
+Sayfalar sıralanıyor…	Reordering pages…
+Sayfalar düzenleniyor…	Organizing pages…
+Sayfalar ayrılıyor…	Extracting pages…
+Sayfalar döndürülüyor…	Rotating pages…
+Sayfalar siliniyor…	Deleting pages…
+İşaretler uygulanıyor…	Applying marks…
+Sayfa siliniyor…	Deleting page…
+PDF ekleniyor…	Appending PDF…
+PDF eklendi. Kaydetmeyi unutmayın.	PDF appended. Remember to save your changes.
+Birleştirmek için en az iki PDF seçin	Select at least two PDFs to merge
+PDF'ler birleştiriliyor…	Merging PDFs…
+Birleştirilmiş.pdf	Merged.pdf
+Sayfa çıkarılıyor…	Extracting page…
+Kaydediliyor…	Saving…
+Görseller PDF'ye dönüştürülüyor…	Converting images to PDF…
+Görseller.pdf	Images.pdf
+Bu PDF zaten küçük; boyut artışı önlendi	This PDF is already small; a larger output was avoided
+Parolalı kopya hazırlanıyor…	Preparing a protected copy…
+Sayfa görsele dönüştürülüyor…	Converting page to image…
+Sayfalar ZIP olarak hazırlanıyor…	Preparing pages as a ZIP…
+Metin çıkarılıyor…	Extracting text…
+Sayfadaki metin tanınıyor…	Recognizing page text…
+Metin hazırlanıyor…	Preparing text…
+Tanınan-metin.txt	Recognized-text.txt
+Paylaşım hazırlanamadı	Could not prepare the file for sharing
+Geçmiş temizleniyor…	Clearing history…
+Geçmiş temizlendi. Dışa aktardığınız dosyalar silinmedi.	History cleared. Your exported files were not deleted.
+Bu konumdaki dosya yeniden adlandırılamadı	Could not rename the file in this location
+Paylaş	Share
+PDF aç	Open PDF
+Araçlar	Tools
+Dosya geçmişi temizlensin mi?	Clear file history?
+Son kullanılanlar ve favoriler kaldırılır. Seçtiğiniz dosyalara kalıcı erişim bırakılır; orijinal dosyalarınız silinmez.	Recent files and favorites will be removed, and saved file access will be released. Your original files will not be deleted.
+Vazgeç	Cancel
+Çalışmaya devam edin	Resume your work
+\nKaydedilmemiş değişiklikler kurtarılabilir.	\nUnsaved changes can be recovered.
+Çalışmayı bırak	Discard work
+Önizleme	Preview
+Aç	Open
+Favorilerden çıkar	Remove from favorites
+Yeniden adlandır	Rename
+Listeden kaldır	Remove from list
+Dosyalarınızda arayın	Search your files
+Aramayı temizle	Clear search
+Belgelerinize\nyeni bir dokunuş.	A fresh touch\nfor your documents.
+Okuyun, düzenleyin, imzalayın.	Read, edit and sign.
+Düzenle	Edit
+İmzala	Sign
+Birleştir	Merge
+Son kullanılanlar	Recent
+Liste görünümü	List view
+Izgara görünümü	Grid view
+Eşleşen belge yok	No matching documents
+İlk belgenizle başlayın	Start with your first document
+Dosya menüsündeki yıldızla favorilere ekleyin.	Use the star in the file menu to add a favorite.
+Cihazınızdan bir PDF seçin. Belgeleriniz cihazınızda kalır.	Choose a PDF from your device. Your documents stay on your device.
+Dosya seç	Choose file
+Açtığınız ve kaydettiğiniz PDF'ler	PDFs you have opened and saved
+Göz at	Browse
+Ada göre	By name
+Son açılana göre	Recently opened
+PDF düzenle	Edit PDF
+Döndürün, silin ve değişiklikleri geri alın	Rotate, delete and undo changes
+Vurgulayın, altını çizin, not alın ve çizin	Highlight, underline, add notes and draw
+İmzanızı çizin ve sayfaya yerleştirin	Draw your signature and place it on a page
+Sayfaları düzenle	Organize pages
+Sıralayın, çoklu seçin ve sayfaları ayırın	Reorder, select multiple pages and extract them
+Dosyaları birleştir	Merge files
+Birden fazla PDF'yi tek belgede toplayın	Combine multiple PDFs into one document
+Görsellerden PDF	Images to PDF
+Görselleri sıralayın ve A4 PDF oluşturun	Arrange images and create an A4 PDF
+PDF sıkıştır	Compress PDF
+Görsel boyutunu azaltın, metni koruyun	Reduce image size while keeping text
+PDF parolası	PDF password
+Parolalı kopya oluşturun; parola ile açın	Create a protected copy or open with a password
+PDF dışa aktar	Export PDF
+Sayfaları PNG / ZIP, belge metnini TXT kaydedin	Save PNG / ZIP pages or TXT document text
+Metin tanı · OCR	Recognize text · OCR
+Taranmış sayfadaki yazıları cihazda tanıyın	Recognize scanned page text on your device
+Tüm araçlar	All tools
+PDF'nizle daha fazlasını yapın	Do more with your PDF
+Görünüm	Appearance
+Açık	Light
+Belgeleriniz cihazınızda	Your documents stay on your device
+İnternet izni gerekmez. Düzenlemeler çalışma kopyasına uygulanır; sonucu Farklı kaydet ile dışa aktarın.	No Internet permission is needed. Edits apply to a working copy; export the result using Save as.
+Gizlilik politikası ve iletişim	Privacy policy and contact
+Dosya geçmişini temizle	Clear file history
+Pevu PDF · Gizlilik	Pevu PDF · Privacy
+Web'de aç	Open on the web
+Parola kaydedilmez. Düzenlediğiniz kopyayı korumak için Parolalı kaydet aracını kullanın.	Your password is not stored. Use Save protected copy to protect your edited copy.
+Parola yanlış. Yeniden deneyin.	Incorrect password. Try again.
+Parolayı göster/gizle	Show or hide password
+Parolalı kopya kaydet	Save protected copy
+Dışa aktar	Export
+Görselden metin tanı	Recognize image text
+PDF'deki görseller küçültülür. Metinler ve sayfa yapısı korunur. Kazanç belge içeriğine bağlıdır.	Images in the PDF are reduced. Text and page structure are kept. Savings depend on the document.
+Hafif · daha yüksek görsel kalite	Light · higher image quality
+Dengeli · önerilen	Balanced · recommended
+Güçlü · daha küçük görseller	Strong · smaller images
+Sıkıştır	Compress
+PDF'yi açmak için parola isteyen ayrı bir kopya oluşturun. Parolanızı güvenli bir yerde saklayın.	Create a separate copy that requires a password to open. Keep your password somewhere safe.
+Yeni parola · en az 4 karakter	New password · at least 4 characters
+Parolayı tekrar girin	Repeat password
+Parolalı PDF kaydet	Save protected PDF
+Parola ile açılmış bir PDF'yi normal Farklı kaydet ile kaydetmek parolasız kopya üretir.	Using regular Save as on an unlocked PDF creates a copy without a password.
+Taranmış sayfalardaki yazılar için Metin tanı aracını kullanın.	Use Recognize text for writing on scanned pages.
+Bu sayfadan metin çıkar	Extract text from this page
+Metin bulunamadı. Daha net veya daha büyük yazılı bir sayfa deneyin.	No text found. Try a clearer page or one with larger text.
+Tümünü kopyala	Copy all
+Yukarı taşı	Move up
+Aşağı taşı	Move down
+Görseli kaldır	Remove image
+Kenar boşluğu	Page margin
+PDF oluştur	Create PDF
+Seçilen görsel	Selected image
+Yazdırılacak sayfa seçilmedi	No pages selected for printing
+İptal edildi	Canceled
+Parolalı kaydet	Save protected copy
+Metin tanı (OCR)	Recognize text (OCR)
+Küçük resimler ve sayfalar	Thumbnails and pages
+Yazdır	Print
+Yazdırma hazırlanamadı	Could not prepare printing
+Kaydedilmemiş değişiklikler	Unsaved changes
+Cihazınızdaki çalışma kopyası	Working copy on your device
+İleri al	Redo
+Döndür	Rotate
+Ayır	Extract
+Uzaklaştır	Zoom out
+Yakınlaştır	Zoom in
+Genişliğe sığdır	Fit to width
+Tam ekrandan çık	Exit full screen
+Sayfa açık belgeden kaldırılır. Orijinal dosyanız değişmez; yeni belgeyi kaydettiğinizde yeni dosya oluşur.	The page is removed from this document. Your original file stays unchanged; save to create a new file.
+Kaydedilmemiş değişiklikler var	You have unsaved changes
+Kapatırsanız yapılan düzenlemeler kaybolur.	Closing will discard your changes.
+Sayfa yüklenemedi. Uzaklaştırıp yeniden deneyin.	Could not load the page. Zoom out and try again.
+Sayfa seçin veya sıralamak için basılı tutup sürükleyin	Select pages or hold and drag to reorder
+Taşı	Move
+Seçimi kaldır	Clear selection
+Tümünü seç	Select all
+Değişiklikler Uygula'ya bastığınızda işlenir. Ardından geri alabilirsiniz.	Changes take effect when you tap Apply. You can undo them afterwards.
+Sayfayı taşı	Move page
+Arama tamamlanamadı. Yeniden deneyin.	Could not complete the search. Try again.
+Metin içeren PDF'lerde arayın. Taranmış belgeler OCR gerektirir.	Search PDFs containing text. Scanned documents require OCR.
+Sonuç bulunamadı	No results found
+Önizleme yüklenemedi	Could not load the preview
+Değişiklikler bırakılsın mı?	Discard changes?
+Bu panelde henüz uygulanmamış değişiklikler var.	This panel contains changes that have not been applied.
+Bırak	Discard
+Yorum ve işaretleme	Comments and markup
+Son işareti geri al	Undo last mark
+Çizim	Draw
+Altını çiz	Underline
+İmza	Signature
+Yeniden çiz	Draw again
+Notu yerleştirmek için sayfaya dokunun.	Tap the page to place the note.
+İmzayı yerleştirmek için sayfaya dokunun.	Tap the page to place the signature.
+Vurgulanacak alan boyunca sürükleyin.	Drag over the area to highlight.
+Altını çizmek için yatay sürükleyin.	Drag horizontally to underline.
+Çizmek için parmağınızı sayfada sürükleyin.	Drag your finger on the page to draw.
+Notu sayfa sınırlarına sığacak kadar kısa tutun.	Keep the note short enough to fit within the page.
+İmzanızı çizin	Draw your signature
+Parmağınızla imza atın. İmzanız belgeye çizim olarak eklenir.	Sign with your finger. Your signature is added to the document as a drawing.
+Sayfaya yerleştir	Place on page
+Belge.pdf	Document.pdf
+Son sayfa silinemez	The last page cannot be deleted
+PDF kaydedildi	PDF saved
+Ana Sayfa	Home
+Dosyalar	Files
+Temizle	Clear
+Devam et	Continue
+Daha fazla	More options
+Favorilere ekle	Add to favorites
+Favori	Favorite
+Kaydet	Save
+Ayarlar	Settings
+Ana sayfa	Home
+Sayfalar	Pages
+Favoriler	Favorites
+Favorilerinizi burada tutun	Keep your favorites here
+Bu cihazda	On this device
+Yorum ekle	Add comments
+Doldur ve imzala	Fill and sign
+Belgede ara	Search document
+Metni bulun ve ilgili sayfaya gidin	Find text and go to the matching page
+Sistemi izle	Follow system
+Koyu	Dark
+Kapat	Close
+Parola	Password
+TXT kaydet	Save TXT
+Yatay A4	Landscape A4
+Geri	Back
+PNG / ZIP / Metin	PNG / ZIP / Text
+Sayfaya git	Go to page
+Tam ekran	Full screen
+Geri al	Undo
+Sil	Delete
+PDF ekle	Append PDF
+Metin ekle	Add text
+Yorum	Comment
+Git	Go
+Uygula	Apply
+Kelime veya ifade	Word or phrase
+Vurgula	Highlight
+Metin notu	Text note
+Boyut	Size
+Not (en fazla 80 karakter)	Note (up to 80 characters)
+Ekle	Add
+Tüm sayfalar → PNG / ZIP	All pages → PNG / ZIP
+Belge metni → TXT	Document text → TXT
+PDF sıkıştırılıyor…	Compressing PDF…

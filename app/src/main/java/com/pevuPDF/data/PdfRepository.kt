@@ -1,5 +1,8 @@
 package com.pevuPDF.data
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -21,13 +24,13 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 class PdfException(message: String) : Exception(message)
-class PasswordRequiredException : Exception("PDF parolası gerekli veya parola yanlış")
+class PasswordRequiredException : Exception(t(R.string.ui_a76f4bb883))
 
 data class FileMeta(val name: String, val size: Long)
 
 /**
  * Tüm PDF işlemleri çalışma kopyaları üzerinde yapılır (cacheDir/work). Kullanıcının orijinal dosyası
- * hiçbir zaman değiştirilmez; yalnızca kullanıcının seçtiği konuma "Farklı kaydet" ile yazılır.
+ * hiçbir zaman değiştirilmez; yalnızca kullanıcının seçtiği konuma t(R.string.ui_458d4375e7) ile yazılır.
  */
 class PdfRepository(private val context: Context) {
     private val resolver = context.contentResolver
@@ -61,7 +64,7 @@ class PdfRepository(private val context: Context) {
     }
 
     fun queryMeta(uri: Uri): FileMeta {
-        var name = "Belge.pdf"
+        var name = t(R.string.ui_89d054b1f7)
         var size = -1L
         try {
             resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
@@ -80,15 +83,15 @@ class PdfRepository(private val context: Context) {
     suspend fun importToWork(uri: Uri, password: String = ""): File = withContext(Dispatchers.IO) {
         val f = newWork()
         try {
-            val input = resolver.openInputStream(uri) ?: throw PdfException("Dosya açılamadı")
+            val input = resolver.openInputStream(uri) ?: throw PdfException(t(R.string.ui_d6adb5bf48))
             input.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
             try {
                 PDDocument.load(f, password, mem).use { document ->
-                    if (document.numberOfPages == 0) throw PdfException("PDF hiç sayfa içermiyor")
+                    if (document.numberOfPages == 0) throw PdfException(t(R.string.ui_fcefdb864d))
                     if (!document.isEncrypted) return@withContext f
                     if (!document.currentAccessPermission.isOwnerPermission &&
                         (!document.currentAccessPermission.canModify() || !document.currentAccessPermission.canAssembleDocument())) {
-                        throw PdfException("Belge düzenlemeye izin vermiyor. Belge sahibinin parolasını kullanın.")
+                        throw PdfException(t(R.string.ui_08a7631845))
                     }
                     val unprotected = newWork()
                     try { document.isAllSecurityToBeRemoved = true; document.save(unprotected) }
@@ -106,19 +109,19 @@ class PdfRepository(private val context: Context) {
     private fun validate(f: File) {
         try {
             PDDocument.load(f, mem).use { d ->
-                if (d.numberOfPages < 1) throw PdfException("PDF hiç sayfa içermiyor")
+                if (d.numberOfPages < 1) throw PdfException(t(R.string.ui_fcefdb864d))
             }
         } catch (e: InvalidPasswordException) {
-            throw PdfException("Bu PDF parola korumalı. Şifreli PDF desteği sonraki sürümde eklenecek.")
+            throw PdfException(t(R.string.ui_7717a2cc8d))
         } catch (e: PdfException) {
             throw e
         } catch (e: java.io.IOException) {
-            throw PdfException("PDF bozuk veya desteklenmeyen biçimde")
+            throw PdfException(t(R.string.ui_83ae0ad553))
         }
     }
 
     suspend fun openRenderer(f: File): PageRenderer = withContext(Dispatchers.IO) {
-        try { PageRenderer(f) } catch (e: Exception) { throw PdfException("PDF görüntülenemedi") }
+        try { PageRenderer(f) } catch (e: Exception) { throw PdfException(t(R.string.ui_0414a5ce06)) }
     }
 
     suspend fun restoreCopy(f: File): File = withContext(Dispatchers.IO) {
@@ -160,7 +163,7 @@ class PdfRepository(private val context: Context) {
     suspend fun delete(src: File, page: Int): File = withContext(Dispatchers.IO) {
         viaNative(src, PdfCraftNative.OP_DELETE, page)
             ?: viaPdfBox(src) { d ->
-                if (d.numberOfPages <= 1) throw PdfException("Son sayfa silinemez")
+                if (d.numberOfPages <= 1) throw PdfException(t(R.string.ui_6cad6580ff))
                 d.removePage(page)
             }
     }
@@ -190,7 +193,7 @@ class PdfRepository(private val context: Context) {
     suspend fun deletePages(src: File, pages: Set<Int>): File = withContext(Dispatchers.IO) {
         viaPdfBox(src) { d ->
             require(pages.isNotEmpty() && pages.all { it in 0 until d.numberOfPages })
-            if (pages.size >= d.numberOfPages) throw PdfException("En az bir sayfa kalmalı")
+            if (pages.size >= d.numberOfPages) throw PdfException(t(R.string.ui_2d94de2019))
             pages.sortedDescending().forEach { d.removePage(it) }
         }
     }
@@ -211,7 +214,7 @@ class PdfRepository(private val context: Context) {
     }
 
     suspend fun merge(files: List<File>): File = withContext(Dispatchers.IO) {
-        require(files.size >= 2) { "Birleştirmek için en az iki PDF gerekir" }
+        require(files.size >= 2) { t(R.string.ui_e3f4db302a) }
         val out = newWork()
         try {
             PDFMergerUtility().apply {
@@ -229,12 +232,12 @@ class PdfRepository(private val context: Context) {
     // ---- Kaydetme / paylaşma ----
 
     suspend fun copyTo(src: File, target: Uri) = withContext(Dispatchers.IO) {
-        val out = resolver.openOutputStream(target, "wt") ?: throw PdfException("Hedef dosya yazılamadı")
+        val out = resolver.openOutputStream(target, "wt") ?: throw PdfException(t(R.string.ui_1dce85353f))
         out.use { o -> src.inputStream().use { it.copyTo(o) } }
     }
 
     suspend fun prepareShare(src: File, displayName: String): Uri = withContext(Dispatchers.IO) {
-        val safe = displayName.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").ifBlank { "Belge.pdf" }
+        val safe = displayName.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").ifBlank { t(R.string.ui_89d054b1f7) }
         // Önceki paylaşımın alıcısı dosyayı henüz okumamış olabilir.
         val folder = File(shareDir, java.util.UUID.randomUUID().toString()).apply { mkdirs() }
         val f = File(folder, if (safe.endsWith(".pdf", true)) safe else "$safe.pdf")

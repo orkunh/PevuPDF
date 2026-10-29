@@ -1,5 +1,8 @@
 package com.pevuPDF.ui
 
+import com.pevuPDF.t
+import com.pevuPDF.R
+
 import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.net.Uri
@@ -38,6 +41,10 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.pevuPDF.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { PevuApp(vm, this) }
@@ -46,11 +53,21 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         handle(intent)
     }
 
     private fun handle(i: Intent?) {
         if (i?.action == Intent.ACTION_VIEW) i.data?.let { vm.open(it) }
+        if (i?.type != "application/pdf") return
+        @Suppress("DEPRECATION")
+        when (i.action) {
+            Intent.ACTION_SEND -> (i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM) ?: i.clipData?.getItemAt(0)?.uri)?.let(vm::open)
+            Intent.ACTION_SEND_MULTIPLE -> {
+                val files = i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty().distinct().take(30)
+                if (files.size == 1) vm.open(files.first()) else if (files.isNotEmpty()) vm.merge(files)
+            }
+        }
     }
 }
 
@@ -121,7 +138,7 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                 putExtra(Intent.EXTRA_STREAM, Uri.parse(it.uri))
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            ctx.startActivity(Intent.createChooser(send, "Paylaş"))
+            ctx.startActivity(Intent.createChooser(send, t(R.string.ui_03b721bb2e)))
         },
         rename = { renaming = it },
         remove = vm::removeRecent,
@@ -153,7 +170,7 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                                 putExtra(Intent.EXTRA_STREAM, uri)
                                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
-                            ctx.startActivity(Intent.createChooser(send, "Paylaş"))
+                            ctx.startActivity(Intent.createChooser(send, t(R.string.ui_03b721bb2e)))
                         }
                     },
                     fullscreen = fullscreen,
@@ -181,15 +198,15 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                     floatingActionButton = {
                         if (state.tab == 1 || (state.tab == 0 && state.recents.isNotEmpty())) FloatingActionButton(onClick = openDocument, containerColor = MaterialTheme.colorScheme.primary,
                             contentColor = MaterialTheme.colorScheme.onPrimary, shape = androidx.compose.foundation.shape.CircleShape) {
-                            Icon(Icons.Outlined.Add, "PDF aç")
+                            Icon(Icons.Outlined.Add, t(R.string.ui_c2638785b9))
                         }
                     },
                     bottomBar = {
                         NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                             listOf(
-                                Triple("Ana Sayfa", Icons.Outlined.Home, 0),
-                                Triple("Dosyalar", Icons.Outlined.Folder, 1),
-                                Triple("Araçlar", Icons.Outlined.Apps, 2),
+                                Triple(t(R.string.ui_dcd2f7f89b), Icons.Outlined.Home, 0),
+                                Triple(t(R.string.ui_36e14d97cf), Icons.Outlined.Folder, 1),
+                                Triple(t(R.string.ui_65bf2400d2), Icons.Outlined.Apps, 2),
                             ).forEach { (label, icon, i) ->
                                 NavigationBarItem(selected = state.tab == i, onClick = { vm.setTab(i) },
                                     icon = { Icon(icon, label) }, label = { Text(label) },
@@ -236,19 +253,19 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                 SettingsScreen(state.themeMode, vm::setTheme, { showSettings = false; showPrivacy = true }, { showSettings = false; clearHistory = true })
             }
             if (showPrivacy) PrivacyDialog { showPrivacy = false }
-            if (clearHistory) AlertDialog(onDismissRequest = { clearHistory = false }, title = { Text("Dosya geçmişi temizlensin mi?") },
-                text = { Text("Son kullanılanlar ve favoriler kaldırılır. Seçtiğiniz dosyalara kalıcı erişim bırakılır; orijinal dosyalarınız silinmez.") },
-                confirmButton = { TextButton(onClick = { clearHistory = false; vm.clearRecentHistory() }) { Text("Temizle") } },
-                dismissButton = { TextButton(onClick = { clearHistory = false }) { Text("Vazgeç") } })
+            if (clearHistory) AlertDialog(onDismissRequest = { clearHistory = false }, title = { Text(t(R.string.ui_d5625fe5c9)) },
+                text = { Text(t(R.string.ui_2faaffab20)) },
+                confirmButton = { TextButton(onClick = { clearHistory = false; vm.clearRecentHistory() }) { Text(t(R.string.ui_e306951c12)) } },
+                dismissButton = { TextButton(onClick = { clearHistory = false }) { Text(t(R.string.ui_39a8d28c1c)) } })
             if (importImages.isNotEmpty()) ImagesToPdfSheet(importImages, { importImages = emptyList() }, vm::createFromImages)
             state.passwordRequest?.let { request -> UnlockDialog(request.wrongPassword, vm::unlock, vm::cancelUnlock) }
             state.textResult?.let { result -> RecognizedTextDialog(result, vm::dismissTextResult, vm::saveRecognizedText) }
             val recovery = state.recovery
             if (recovery != null && state.doc == null && state.busy == null) AlertDialog(
-                onDismissRequest = { /* Kurtarma veya bırakma seçimi gerekir. */ }, title = { Text("Çalışmaya devam edin") },
-                text = { Text("${recovery.name}\nSon açık sayfa: ${recovery.page + 1}" + if (recovery.modified) "\nKaydedilmemiş değişiklikler kurtarılabilir." else "") },
-                confirmButton = { TextButton(onClick = vm::restoreSession) { Text("Devam et") } },
-                dismissButton = { TextButton(onClick = vm::discardRecovery) { Text("Çalışmayı bırak") } })
+                onDismissRequest = { /* Kurtarma veya bırakma seçimi gerekir. */ }, title = { Text(t(R.string.ui_dbf6f0e134)) },
+                text = { Text(t(R.string.recovery_description, recovery.name, recovery.page + 1) + if (recovery.modified) t(R.string.ui_6258578959) else "") },
+                confirmButton = { TextButton(onClick = vm::restoreSession) { Text(t(R.string.ui_26183306dc)) } },
+                dismissButton = { TextButton(onClick = vm::discardRecovery) { Text(t(R.string.ui_9e5cb2f5f9)) } })
         }
     }
 }

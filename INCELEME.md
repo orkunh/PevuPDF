@@ -1,5 +1,9 @@
 # Pevu PDF incelemesi — 29 Ekim 2026
 
+## 0.10.0 son durum
+
+CepRapor karşılaştırmasıyla 285 metin için Türkçe/İngilizce kaynaklar, sistemle eşleşen dil seçimi, rehber, destek ve hakkında ekranları eklendi. Tarih ve dosya adı sıralaması seçilen dile uyar. Tekli/çoklu PDF paylaşımı kabul edilir. Büyük yazı ve tablet için kaydırma/ızgara düzenlemeleri yapıldı. 11 birim ve 13 Android testi başarılı. Dil eşitliği kontrolü ve yüzde 150 yazı boyutu incelemesi tamamlandı. Dil kapsamı ve farklılıklar [karşılaştırma raporundadır](docs/CEPRAPOR-COMPARISON.md).
+
 ## 0.9.0 son durum
 
 Yeni marka Pevu PDF, paket kimliği `com.pevuPDF`. OCR, parolalı açma/kaydetme, sıkıştırma, görsel dönüştürme ve oturum kurtarma eklendi. Hedef SDK 36; imzalı APK/AAB üretildi. 11 birim ve 8 Android testi başarılı; release emülatörde açıldı, lint 0 hata verdi. 64 bit ve 16 KB hizalama kontrolleri başarılı. Gizlilik politikası yayımlandı; mağaza görselleri ve metinleri `play-store/` altında hazır.

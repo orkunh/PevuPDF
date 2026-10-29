@@ -1,5 +1,7 @@
 package com.pevuPDF.ui.screens
 
+import com.pevuPDF.t
+
 import android.graphics.Bitmap
 import android.text.format.Formatter
 import androidx.compose.foundation.Image
@@ -42,8 +44,10 @@ class FileActions(
     val thumbnail: suspend (String) -> Bitmap?,
 )
 
-private val dateFormat = SimpleDateFormat("d MMM yyyy HH:mm", Locale("tr"))
-fun formatDate(ms: Long): String = dateFormat.format(Date(ms))
+fun formatDate(ms: Long): String = java.text.DateFormat.getDateTimeInstance(
+    java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
+    com.pevuPDF.AppLanguage.context().resources.configuration.locales[0],
+).format(Date(ms))
 
 @Composable
 fun Logo(modifier: Modifier = Modifier) {
@@ -61,7 +65,7 @@ fun PdfThumb(uri: String, load: suspend (String) -> Bitmap?, modifier: Modifier 
     Box(modifier.background(Color.White), contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) {
-            Image(b.asImageBitmap(), "Önizleme", Modifier.fillMaxSize(),
+            Image(b.asImageBitmap(), t(R.string.ui_0fa5590881), Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
         } else {
             Icon(Icons.Outlined.PictureAsPdf, null, tint = Red.copy(alpha = 0.55f), modifier = Modifier.size(34.dp))
@@ -74,16 +78,16 @@ fun FileMenu(file: RecentFile, actions: FileActions) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Default.MoreVert, "Daha fazla")
+            Icon(Icons.Default.MoreVert, t(R.string.ui_f67dab5076))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text("Aç") }, onClick = { open = false; actions.open(file) })
+            DropdownMenuItem(text = { Text(t(R.string.ui_dcc084f9a2)) }, onClick = { open = false; actions.open(file) })
             DropdownMenuItem(
-                text = { Text(if (file.favorite) "Favorilerden çıkar" else "Favorilere ekle") },
+                text = { Text(if (file.favorite) t(R.string.ui_3e7cd14ed0) else t(R.string.ui_b6954cdcb7)) },
                 onClick = { open = false; actions.favorite(file) })
-            DropdownMenuItem(text = { Text("Paylaş") }, onClick = { open = false; actions.share(file) })
-            DropdownMenuItem(text = { Text("Yeniden adlandır") }, onClick = { open = false; actions.rename(file) })
-            DropdownMenuItem(text = { Text("Listeden kaldır") }, onClick = { open = false; actions.remove(file) })
+            DropdownMenuItem(text = { Text(t(R.string.ui_03b721bb2e)) }, onClick = { open = false; actions.share(file) })
+            DropdownMenuItem(text = { Text(t(R.string.ui_2de7525d28)) }, onClick = { open = false; actions.rename(file) })
+            DropdownMenuItem(text = { Text(t(R.string.ui_fe4b27a3fb)) }, onClick = { open = false; actions.remove(file) })
         }
     }
 }
@@ -100,7 +104,7 @@ fun FileCard(file: RecentFile, actions: FileActions, modifier: Modifier = Modifi
             PdfThumb(file.uri, actions.thumbnail,
                 Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)))
             if (file.favorite) {
-                Icon(Icons.Default.Star, "Favori", tint = Red,
+                Icon(Icons.Default.Star, t(R.string.ui_1672975650), tint = Red,
                     modifier = Modifier.align(Alignment.TopStart).padding(8.dp).size(20.dp))
             }
         }
@@ -130,7 +134,7 @@ fun FileRow(file: RecentFile, actions: FileActions) {
             val size = if (file.size >= 0) Formatter.formatShortFileSize(ctx, file.size) else "—"
             Text("$size • ${formatDate(file.lastOpened)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (file.favorite) Icon(Icons.Default.Star, "Favori", tint = Red, modifier = Modifier.size(18.dp))
+        if (file.favorite) Icon(Icons.Default.Star, t(R.string.ui_1672975650), tint = Red, modifier = Modifier.size(18.dp))
         FileMenu(file, actions)
     }
 }
@@ -140,9 +144,9 @@ fun RenameDialog(file: RecentFile, onConfirm: (String) -> Unit, onDismiss: () ->
     var text by remember { mutableStateOf(file.name.removeSuffix(".pdf")) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Yeniden adlandır") },
+        title = { Text(t(R.string.ui_2de7525d28)) },
         text = { OutlinedTextField(text, { text = it }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onConfirm(text) }) { Text("Kaydet") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Vazgeç") } },
+        confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onConfirm(text) }) { Text(t(R.string.ui_c1fe2ecdff)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(t(R.string.ui_39a8d28c1c)) } },
     )
 }
