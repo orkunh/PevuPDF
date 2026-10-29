@@ -1,3 +1,15 @@
+# 29 Ekim 2026 — 0.11.1 (13)
+
+- Debug derleme ve 11 JVM birim testi başarılı.
+- 20 Android enstrümantasyon testi başarılı. Harf başına ayrı Tj işlemleri artık aynı satırda birleştiriliyor.
+- Türkçe yeni metnin 0/90/180/270 derece sayfalarda gerçek piksellerinin çizildiği doğrulandı; yalnızca metin çıkarımıyla yetinilmedi.
+- Yeni fontun FontFile2 programının PDF içine gömüldüğü doğrulandı. Önceki ham içerik yazımı fontun ertelenmiş alt küme kuyruğunu çalıştırmıyordu; alt küme artık açıkça tamamlanıyor.
+- Mutlak harf konumları, ölçeklenmiş ve döndürülmüş metin matrisleri; komşu satırın konumu, ikinci kez düzenleme, satır silme ve paylaşılan görsellerin korunması test edildi.
+- Görsel kanıt: `docs/screenshots/text-line-fixed.png` (Android PdfRenderer çıktısı).
+- Çeviri denetimi: 301 İngilizce/Türkçe anahtar ve format parametresi eşleşti.
+
+## Önceki sürümün kontrolleri (0.11.0)
+
 # 29 Ekim 2026 — 0.11.0 (12)
 
 - Paket: `com.pevuPDF`; Pevu PDF; minSdk 26, targetSdk 36.

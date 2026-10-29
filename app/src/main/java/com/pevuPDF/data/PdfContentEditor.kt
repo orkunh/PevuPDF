@@ -15,10 +15,14 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.*
 import com.tom_roush.pdfbox.util.Matrix
 import com.tom_roush.pdfbox.util.Vector
 import java.io.File
+import kotlin.math.*
 
 /** One painted text run or image occurrence. IDs refer to page content operators, never resource names. */
 data class PdfContentObject(val id: Int, val text: String?, val left: Float, val top: Float,
-    val right: Float, val bottom: Float, val advance: Float = 0f, val fontSize: Float = 12f)
+    val right: Float, val bottom: Float, val advance: Float = 0f, val fontSize: Float = 12f,
+    val members: List<Int> = listOf(id), val baselineX: Float = 0f, val baselineY: Float = 0f,
+    val endX: Float = 0f, val endY: Float = 0f, val em: Float = 0f,
+    val axisX: Float = 1f, val axisY: Float = 0f, val style: String = "")
 data class PdfContentPage(val objects: List<PdfContentObject>, val hasForms: Boolean)
 
 private fun pageTokens(page: PDPage): MutableList<Any> {
@@ -49,25 +53,39 @@ private class ContentDetector(private val target: PDPage) : PDFGraphicsStreamEng
     private var label = StringBuilder()
     private val points = mutableListOf<PointF>()
     private var inTextRun = false
+    private var firstGlyph: Matrix? = null
+    private var end = PointF()
+    private var runStyle = ""
     override fun processOperator(operator: Operator, operands: MutableList<COSBase>) {
         id++
         val text = operator.name == "Tj" || operator.name == "TJ"
-        val start = textMatrix?.translateX ?: 0f
+        val start = textMatrix?.clone()
         val size = graphicsState.textState.fontSize
         val horizontal = graphicsState.textState.horizontalScaling / 100f
-        if (text) { label = StringBuilder(); points.clear(); inTextRun = true }
+        if (text) {
+            label = StringBuilder(); points.clear(); inTextRun = true; firstGlyph = null
+            runStyle = "${graphicsState.textState.font?.name}:${graphicsState.textState.renderingMode}:${graphicsState.nonStrokingColor}:${graphicsState.strokingColor}"
+        }
         super.processOperator(operator, operands)
         if (text) {
             inTextRun = false
-            if (points.isNotEmpty() && label.isNotBlank()) add(label.toString(), points.toList(),
-                ((textMatrix?.translateX ?: start) - start) / (size * horizontal).coerceAtLeast(0.001f) * 1000f, size)
+            val matrix = firstGlyph
+            if (matrix != null && start != null && points.isNotEmpty() && label.isNotBlank() && size > 0 && horizontal > 0) {
+                val dx = textMatrix.translateX - start.translateX
+                val dy = textMatrix.translateY - start.translateY
+                val axisLength = hypot(start.scaleX, start.shearY).coerceAtLeast(.0001f)
+                val distance = (dx * start.scaleX + dy * start.shearY) / (axisLength * axisLength)
+                add(label.toString(), points.toList(), distance / (size * horizontal) * 1000f, size)
+            }
         }
     }
     override fun showForm(form: PDFormXObject) { hasForms = true /* Shared form streams require isolated editing. */ }
     @Suppress("OVERRIDE_DEPRECATION")
     override fun showGlyph(matrix: Matrix, font: PDFont, code: Int, unicode: String?, displacement: Vector) {
         if (!inTextRun || font.isVertical) return
+        if (firstGlyph == null) firstGlyph = matrix.clone()
         label.append(unicode ?: "")
+        end = matrix.transformPoint(displacement.x, 0f)
         points += matrix.transformPoint(0f, -0.22f)
         points += matrix.transformPoint(displacement.x, 0.85f)
         points += matrix.transformPoint(0f, 0.85f)
@@ -86,7 +104,15 @@ private class ContentDetector(private val target: PDPage) : PDFGraphicsStreamEng
         }
         objects += PdfContentObject(id, text, normalized.minOf { it.x }.coerceIn(0f, 1f),
             normalized.minOf { it.y }.coerceIn(0f, 1f), normalized.maxOf { it.x }.coerceIn(0f, 1f),
-            normalized.maxOf { it.y }.coerceIn(0f, 1f), advance, fontSize)
+            normalized.maxOf { it.y }.coerceIn(0f, 1f), advance, fontSize).let { item ->
+                if (text == null) item else {
+                    val matrix = requireNotNull(firstGlyph)
+                    val length = matrix.scalingFactorX.coerceAtLeast(.0001f)
+                    item.copy(baselineX = matrix.translateX, baselineY = matrix.translateY,
+                        endX = end.x, endY = end.y, em = length,
+                        axisX = matrix.scaleX / length, axisY = matrix.shearY / length, style = runStyle)
+                }
+            }
     }
     override fun drawImage(image: PDImage) {
         if (image !is PDImageXObject) return
@@ -107,7 +133,7 @@ private class ContentDetector(private val target: PDPage) : PDFGraphicsStreamEng
     override fun shadingFill(name: COSName) {}
 }
 
-internal fun detectContent(document: PDDocument, index: Int): PdfContentPage {
+private fun detectRawContent(document: PDDocument, index: Int): PdfContentPage {
     val page = document.getPage(index)
     // Normalize quote operators once, in memory, so detection and rewriting use identical IDs.
     writePage(document, page, pageTokens(page))
@@ -115,9 +141,44 @@ internal fun detectContent(document: PDDocument, index: Int): PdfContentPage {
     return PdfContentPage(detector.objects, detector.hasForms)
 }
 
+/** Combine adjacent paint operations on the same baseline into one editable line. */
+private fun groupTextRuns(objects: List<PdfContentObject>): List<PdfContentObject> {
+    val groups = mutableListOf<PdfContentObject>()
+    for (item in objects) {
+        val previous = groups.lastOrNull()
+        if (previous?.text == null || item.text == null || previous.style != item.style || previous.em <= 0 ||
+            abs(previous.em - item.em) > previous.em * .12f ||
+            previous.axisX * item.axisX + previous.axisY * item.axisY < .995f) {
+            groups += item; continue
+        }
+        val dx = item.baselineX - previous.endX
+        val dy = item.baselineY - previous.endY
+        val gap = dx * previous.axisX + dy * previous.axisY
+        val perpendicular = abs(dx * previous.axisY - dy * previous.axisX)
+        if (perpendicular > previous.em * .15f || gap < -previous.em * .12f || gap > previous.em * .8f) {
+            groups += item; continue
+        }
+        val separator = if (gap > previous.em * .18f && !previous.text.last().isWhitespace() && !item.text.first().isWhitespace()) " " else ""
+        val width = (item.endX - previous.baselineX) * previous.axisX + (item.endY - previous.baselineY) * previous.axisY
+        groups[groups.lastIndex] = previous.copy(text = previous.text + separator + item.text,
+            left = minOf(previous.left, item.left), top = minOf(previous.top, item.top),
+            right = maxOf(previous.right, item.right), bottom = maxOf(previous.bottom, item.bottom),
+            members = previous.members + item.members, endX = item.endX, endY = item.endY,
+            advance = width / previous.em * 1000f)
+    }
+    return groups
+}
+
+internal fun detectContent(document: PDDocument, index: Int): PdfContentPage {
+    val raw = detectRawContent(document, index)
+    return raw.copy(objects = groupTextRuns(raw.objects))
+}
+
 internal fun editContent(document: PDDocument, index: Int, id: Int, replacement: String?, imageBytes: ByteArray? = null) {
-    val content = detectContent(document, index)
+    val raw = detectRawContent(document, index)
+    val content = raw.copy(objects = groupTextRuns(raw.objects))
     val selected = content.objects.firstOrNull { it.id == id } ?: error("Content changed; reopen the editor")
+    val originalRuns = raw.objects.associateBy { it.id }
     val page = document.getPage(index)
     // Isolate both resource dictionary and nested categories from inherited/shared resources.
     val dictionary = COSDictionary(page.resources.cosObject)
@@ -139,26 +200,44 @@ internal fun editContent(document: PDDocument, index: Int, id: Int, replacement:
             "Tc" -> charSpace = (args[0] as COSNumber).floatValue()
             "Tw" -> wordSpace = (args[0] as COSNumber).floatValue()
         }
-        if (current != id) { output.addAll(args); output += token; args.clear(); continue }
+        if (current !in selected.members) { output.addAll(args); output += token; args.clear(); continue }
+        if (current != id) {
+            // Remove painted text while retaining the original text-matrix advance for later content.
+            val skipped = requireNotNull(originalRuns[current])
+            output.add(COSArray().apply { add(COSFloat(-skipped.advance)) })
+            output += Operator.getOperator("TJ"); args.clear(); continue
+        }
         if (selected.text == null) {
             if (imageBytes != null) {
                 val image = PDImageXObject.createFromByteArray(document, imageBytes, "replacement")
                 output += page.resources.add(image); output += Operator.getOperator("Do")
             } // Delete only this Do occurrence; shared resource remains intact for other uses.
         } else {
+            val text = replacement.orEmpty().replace('\n', ' ').replace('\r', ' ')
+            require(text.length <= 10000)
+            if (text.isEmpty()) {
+                output.add(COSArray().apply { add(COSFloat(-requireNotNull(originalRuns[id]).advance)) })
+                output += Operator.getOperator("TJ"); args.clear(); continue
+            }
             val originalFont = requireNotNull(fontName)
             val fontFile = listOf("/system/fonts/Roboto-Regular.ttf", "/system/fonts/NotoSans-Regular.ttf").map(::File).first { it.isFile }
             val font = PDType0Font.load(document, fontFile)
-            val text = replacement.orEmpty().replace('\n', ' ').replace('\r', ' ')
-            require(text.length <= 10000)
             val bytes = font.encode(text) // Reject unsupported characters before changing content.
-            val name = page.resources.add(font)
+            // Raw stream writing bypasses setFont()/showText(): neither the glyph registration
+            // nor PDDocument's deferred subset queue runs. Complete embedding explicitly.
+            text.codePoints().forEach { font.addToSubset(it) }
             val newWidth = font.getStringWidth(text)
-            val replacementSize = size * if (selected.advance > 0 && newWidth > 0) minOf(1f, selected.advance / newWidth) else 1f
+            font.subset()
+            val name = page.resources.add(font)
+            // Painted width differs from logical advance after a TJ positioning adjustment.
+            // Fit against painted bounds so re-editing cannot shrink a full line into its first letter.
+            val fitAdvance = ((selected.endX - selected.baselineX) * selected.axisX +
+                (selected.endY - selected.baselineY) * selected.axisY) / selected.em.coerceAtLeast(.0001f) * 1000f
+            val replacementSize = size * if (fitAdvance > 0 && newWidth > 0) minOf(1f, fitAdvance / newWidth) else 1f
             output += name; output += COSFloat(replacementSize); output += Operator.getOperator("Tf")
             output += COSFloat(0f); output += Operator.getOperator("Tc")
             output += COSFloat(0f); output += Operator.getOperator("Tw")
-            val array = COSArray().apply { add(COSString(bytes)); add(COSFloat(newWidth - selected.advance * size / replacementSize)) }
+            val array = COSArray().apply { add(COSString(bytes)); add(COSFloat(newWidth - requireNotNull(originalRuns[id]).advance * size / replacementSize)) }
             output.add(array); output += Operator.getOperator("TJ")
             output += originalFont; output += COSFloat(size); output += Operator.getOperator("Tf")
             output += COSFloat(charSpace); output += Operator.getOperator("Tc")

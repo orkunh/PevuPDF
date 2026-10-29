@@ -1,12 +1,12 @@
 # Play Console yayını
 
-Paket: `com.pevuPDF` — sürüm 0.11.0 (12), min Android 8, hedef SDK 36.
+Paket: `com.pevuPDF` — sürüm 0.11.1 (13), min Android 8, hedef SDK 36.
 Geliştirici: Orkun Hoş — destek: orkunhos@gmail.com.
 Gizlilik: https://pevu-pdf-privacy.calm-boar-0256.chatgpt.site
 
 ## Yükleme
 1. Play Console'da yeni uygulamayı Pevu PDF adıyla oluştur; varsayılan dili seç.
-2. Play App Signing etkinleştir. İmzalı `release-final/Pevu-PDF-0.11.0-12.aab` dosyasını önce dahili teste yükle.
+2. Play App Signing etkinleştir. İmzalı `release-final/Pevu-PDF-0.11.1-13.aab` dosyasını önce dahili teste yükle.
 3. `LISTING.md` metinlerini, 512 px ikon, 1024 × 500 tanıtım görseli ve telefon ekran görüntülerini kullan.
 4. Gizlilik URL'sini ve gerçek destek bilgilerini gir. Reklam: yok. Uygulama erişimi: tüm işlevler girişsiz kullanılabilir. Hesap oluşturma yoktur.
 5. İçerik derecelendirme anketini geliştirici olarak tamamla. Belge aracı kategorisi: Verimlilik. Çocuklara yönelik pazarlama yapılmıyor; hedef yaş gruplarını kendi dağıtım kararına göre seç.

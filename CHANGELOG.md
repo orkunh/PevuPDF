@@ -1,3 +1,9 @@
+## 0.11.1 (13)
+- Ayrı PDF metin operatörlerindeki bitişik harfler satır olarak birlikte seçilir ve düzenlenir.
+- Yeni metnin görünmemesine yol açan eksik font gömme düzeltildi; font alt kümesi açıkça tamamlanır.
+- Çizilen genişlik ve metin konumu ilerlemesi ayrıldı; tekrar düzenlemede satır tek harf boyutuna küçülmez.
+- Türkçe karakterlerin gerçekten çizilmesi, dört sayfa döndürmesi, mutlak harf konumları ve komşu satırın korunması için regresyon testleri eklendi.
+
 ## 0.11.0 (12)
 - İsteğe bağlı cihaz PDF taraması; paylaşılan birimler, izin gerekçesi ve Android dosya erişimi ekranı.
 - Ana Sayfa/Dosyalar içinde tüm erişilebilir PDF’ler; favoriler, yenileme, gerçek açılma ve değiştirilme tarihi ayrımı.

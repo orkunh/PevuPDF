@@ -1,6 +1,6 @@
 <resources>
     <string name="content_title">İçeriği düzenle</string>
-    <string name="content_hint">Düzenlemek için bir metin veya görsel kutusuna dokunun. Değişiklikler çalışma kopyasına uygulanır; dışa aktarmak için Farklı kaydet kullanın.</string>
+    <string name="content_hint">Düzenlemek için bir metin satırına veya görsel kutusuna dokunun. Aynı satırdaki bitişik harfler birlikte seçilir. Değişiklikler çalışma kopyasına uygulanır; dışa aktarmak için Farklı kaydet kullanın.</string>
     <string name="content_error">İçerik okunamadı.</string>
     <string name="content_forms">Gruplanmış form içeriği ve dikey metinler henüz burada düzenlenemez.</string>
     <string name="content_empty">Düzenlenebilir metin veya görsel nesnesi bulunamadı. Tarama yazıları görselin parçasıdır; metni çıkarmak için OCR kullanın.</string>

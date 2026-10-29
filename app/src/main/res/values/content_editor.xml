@@ -1,6 +1,6 @@
 <resources>
     <string name="content_title">Edit content</string>
-    <string name="content_hint">Tap a text or image box to edit it. Changes apply to your working copy; use Save as to export.</string>
+    <string name="content_hint">Tap a text line or image box to edit it. Adjacent letters on the same line are selected together. Changes apply to your working copy; use Save as to export.</string>
     <string name="content_error">Content could not be read.</string>
     <string name="content_forms">Grouped form content and vertical text cannot be edited here yet.</string>
     <string name="content_empty">No editable text or image objects were found. Scanned text is part of an image; use OCR to extract it.</string>
