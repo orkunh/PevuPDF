@@ -8,6 +8,11 @@
 - Görsel kanıt: `docs/screenshots/text-line-fixed.png` (Android PdfRenderer çıktısı).
 - Çeviri denetimi: 301 İngilizce/Türkçe anahtar ve format parametresi eşleşti.
 
+- İzin reddi kontrolü ayrıca geçti: toplam 21 Android kontrolü.
+- 0.11.1 imzalı APK/AAB üretildi. APK ve AAB imzaları, bundletool validate, 64 bit ve 16 KB native uyumluluk denetimleri başarılı.
+- Release lint: 0 hata, 37 uyarı.
+- İmzalı release uygulaması test emülatörüne kuruldu. Arayüzde parçalı harfler tek satır olarak seçildi; “Broken letters” metni “Fixed text” olarak değiştirilip gerçekten görüntülendi. Yanındaki “Keep next line” satırı korundu. Kanıt: `docs/screenshots/text-line-release.png`.
+
 ## Önceki sürümün kontrolleri (0.11.0)
 
 # 29 Ekim 2026 — 0.11.0 (12)
