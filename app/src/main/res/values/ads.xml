@@ -1,4 +1,5 @@
 <resources>
     <string name="ad_attribution">Ad</string>
     <string name="ad_privacy_options">Advertising privacy choices</string>
+    <string name="ads_local_processing">PDF tools work offline. Home ads and privacy messages use the internet. Edits apply to a working copy; export using Save as.</string>
 </resources>

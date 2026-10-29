@@ -238,7 +238,7 @@ fun SettingsScreen(themeMode: Int, onTheme: (Int) -> Unit, onPrivacy: () -> Unit
         HorizontalDivider(Modifier.padding(vertical = 20.dp))
         Icon(Icons.Outlined.VerifiedUser, null, tint = MaterialTheme.colorScheme.primary)
         Text(t(R.string.ui_bb75be7a14), Modifier.padding(top = 12.dp), fontWeight = FontWeight.SemiBold)
-        Text(t(R.string.ui_255b131c23),
+        Text(t(R.string.ads_local_processing),
             Modifier.padding(top = 8.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = onPrivacy) { Text(t(R.string.ui_90ff2f4ac4)) }
         TextButton(onClick = onClearHistory) { Text(t(R.string.ui_d78bf9b175)) }
