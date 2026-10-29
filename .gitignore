@@ -1,0 +1,14 @@
+.gradle/
+.idea/workspace.xml
+.idea/caches/
+local.properties
+**/build/
+*.iml
+.signing/
+*.jks
+*.keystore
+*.p12
+release-final/
+.idea/
+.openai/
+**/.git/

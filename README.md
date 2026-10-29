@@ -1,2 +1,53 @@
-# PevuPDF
-Pevu PDF — Android PDF reader and editor. Local document tools, signatures, OCR and Play Store release assets.
+# Pevu PDF v0.9.0
+
+> İnceleme bulguları, doğrulama durumu ve geliştirme sırası için [INCELEME.md](INCELEME.md) dosyasına bakın.
+
+## Derleme
+1. Güncel Android Studio, JDK 17 veya üstü, Android SDK 36.
+2. Gradle 9.6.1 wrapper projeye dahildir. Windows'ta `gradlew.bat`, macOS/Linux'ta `./gradlew` kullanın. Android Studio JBR 25 ile doğrulanmıştır.
+3. `Run` ile debug derleyin: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
+4. İmzalı release: `./gradlew assembleRelease`, Play için `./gradlew bundleRelease`. Yerel `.signing/pevu-upload.properties` gereklidir; anahtar GitHub'a dahil edilmez.
+5. İsteğe bağlı Rust: `ANDROID_NDK_HOME` ayarlayıp `rust-bridge/build-android.sh`. Kütüphane yoksa uygulama PDFBox ile çalışır.
+6. Birim testleri: `./gradlew testDebugUnitTest`
+
+## Mimari
+`ui/` (Compose ekranlar, `AppViewModel`) → `data/PdfRepository` (PDFBox + JNI) → `PdfCraftNative` → `rust-bridge` (lopdf).
+Çalışma kopyaları `cacheDir/work` içindedir. Son tamamlanan belge sürümü ve açık sayfa, uygulamanın özel `filesDir/session` alanında atomik olarak saklanır; açılışta devam etme veya bırakma seçeneği sunulur. Geri al/ileri al geçmişi yalnızca aktif oturum içindedir.
+
+## Arayüz ve araçlar
+
+- Ana Sayfa / Dosyalar / Araçlar gezinmesi; üstten ayarlar, arama, favoriler, liste/ızgara ve dosya sıralaması.
+- PDF ekranında Düzenle / Yorum / İmzala / Sayfalar araçları; üstte arama, paylaşma ve dosya menüsü.
+- Sayfa küçük resimlerinde basılı tutup sürükleyerek sıralama; çoklu seçim, toplu döndürme/silme/ayırma; sayfa konumu girerek taşıma.
+- Oturum içinde 20 adıma kadar geri al/ileri al. Başarılı kayıttan sonra geri alınan sürümlerin değişiklik durumu takip edilir.
+- PDF metninde arama, sayfa başına sonuç özeti ve ilgili sayfaya gitme.
+- Sayfaya çizim, elle vurgulama, altını çizme ve Türkçe metin notu. Görsel imza çizme, boyutlandırma ve dokunarak yerleştirme.
+- Görsellerden PDF: sayfa sırası, A4 yönü, kenar boşluğu ve JPEG kalitesi; EXIF yön bilgisi ve saydam görseller desteklenir.
+- Üç seviyeli görsel sıkıştırma; metin ve sayfa yapısı korunur, çıktı büyürse orijinal boyut korunur. Büyük, maskeli ve saydam PDF görselleri değiştirilmez.
+- AES-256 ile parolalı kopya kaydetme ve doğru parola ile korumalı PDF açma. Parolalar kalıcı kaydedilmez; özel çalışma/kurtarma kopyası parolasızdır ve yedeklemeye kapalıdır.
+- Sayfayı PNG, tüm sayfaları PNG içeren ZIP, belge metnini UTF-8 TXT olarak dışa aktarma.
+- Uygulamaya gömülü Latin metin modeliyle cihazda OCR; sonuç seçilebilir, kopyalanabilir ve TXT kaydedilebilir. Modeli sonradan indirme gerekmez; uygulamanın INTERNET izni yoktur.
+- Yazdırmada sayfa aralıkları, arka planda çıktı üretimi ve iptal desteği; aşırı uzun/geniş PDF sayfalarında bitmap bellek sınırı.
+
+İşaretler ve görsel imza PDF sayfa içeriğine eklenir; başka okuyucularda görüntülenir. Uygulamadan çıkmadan önce geri alınabilir; kaydedilen PDF yeniden açıldığında bağımsız düzenlenebilir yorum nesneleri olarak sunulmaz. Mevcut PDF metnini değiştirme ve otomatik metin seçimine bağlı vurgulama bu sürümde yoktur. OCR çıktısının doğruluğu sayfa kalitesine bağlıdır; sonuç kullanıcı tarafından kontrol edilmelidir.
+
+## Kontroller
+
+`gradlew.bat testDebugUnitTest lintDebug assembleDebug` ile birim testleri, lint ve debug APK; açık Android emülatörü/cihazı ile `gradlew.bat connectedDebugAndroidTest` üzerinden gerçek PDF iş akışı testleri çalıştırılır.
+
+## Önemli sınır
+Bu pakette **PdfCraft'ın `pdfcraft-engine` / `pdfcraft-organize` API'leri henüz JNI'ye bağlanmış değildir**. Mevcut Rust modülü `lopdf` kullanır. PdfCraft upstream kaynaklarına bu ortamdan ağ erişimi sağlanamadığı için doğrulanmamış API çağrıları eklenmedi. Gerçek PdfCraft entegrasyonu tamamlandı olarak sunulmaz.
+
+## Kurulum
+1. Proje klasörünü Android Studio'da açın; proje adı `PevuPdf` olarak görünür.
+2. Android SDK 36 ve JDK 17 veya üstü kullanın; Gradle senkronizasyonu yapın.
+3. Android cihaz veya emülatörde çalıştırın.
+4. İsteğe bağlı Rust JNI için `rust-bridge/build-android.sh` betiğini ve Android NDK'yı kullanın.
+
+## Lisans
+PdfCraft upstream: MIT OR Apache-2.0; kendi marka/logoları ayrı koşullara tabidir. Bu pakette upstream kaynak kodu veya Adobe varlıkları dağıtılmaz.
+
+## Teknik kaynaklar
+
+- [ML Kit: cihazda metin tanıma ve gömülü model](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
+- [PDFBox şifreleme API'si](https://pdfbox.apache.org/2.0/cookbook/encryption.html)
