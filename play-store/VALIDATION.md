@@ -9,7 +9,8 @@
 - Gizlilik politikası v2 yayımlandı; isteğe bağlı geniş dosya erişimi ve yerel PDF dizini açıklandı. Aynı HTML uygulama içine çevrimdışı varlık olarak alındı.
 - İmzalı APK/AAB üretimi başarılı. APK v2 ve AAB JAR imzası doğrulandı; Google bundletool validate başarılı. Her paketteki 6 native kitaplık için 64 bit ve 16 KB hizalama denetimi başarılı.
 - Release lint: 0 hata, 37 uyarı. Uyarılar arasında kısıtlı geniş dosya erişimi beyanı, bağımlılık/modernizasyon ve çeviri çoğul önerileri bulunur. Geniş dosya erişimi için Play Console beyanı ayrıca gerekir.
-- İçerik seçim kutusunun metnin üzerine yerleştiği emülatör ekranında doğrulandı; seçim paneli ve düzenleme alanının erişimi iyileştirildi.
+- İçerik seçim kutusunun metnin üzerine yerleştiği ve seçilen metnin düzenleme alanının görünür olduğu emülatörde doğrulandı. Ekran görüntüsü: `docs/screenshots/content-editor-en.png`.
+- Son imzalı release APK emülatöre kuruldu; soğuk açılış başarılı. Cihaz taramasındaki PDF açıldı, mevcut metin düzenlemesi uygulandı ve geri alma etkinleşti.
 
 ## Test çalıştırma
 
