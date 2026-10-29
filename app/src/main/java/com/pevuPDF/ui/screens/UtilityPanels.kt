@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.TextSnippet
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -84,7 +85,7 @@ fun PdfUtilitySheet(kind: Int, page: Int, onClose: () -> Unit, onCompress: (Comp
                 8 -> {
                     OutlinedButton(onClick = { onPng(page); onClose() }, Modifier.fillMaxWidth()) { Icon(Icons.Outlined.Image, null); Spacer(Modifier.width(12.dp)); Text(t(R.string.page_png, page + 1)) }
                     OutlinedButton(onClick = { onImages(); onClose() }, Modifier.fillMaxWidth()) { Icon(Icons.Outlined.FolderZip, null); Spacer(Modifier.width(12.dp)); Text(t(R.string.ui_b19f8dc5fc)) }
-                    OutlinedButton(onClick = { onText(); onClose() }, Modifier.fillMaxWidth()) { Icon(Icons.Outlined.TextSnippet, null); Spacer(Modifier.width(12.dp)); Text(t(R.string.ui_d6fa17bf9a)) }
+                    OutlinedButton(onClick = { onText(); onClose() }, Modifier.fillMaxWidth()) { Icon(Icons.AutoMirrored.Outlined.TextSnippet, null); Spacer(Modifier.width(12.dp)); Text(t(R.string.ui_d6fa17bf9a)) }
                     Text(t(R.string.ui_8ece830765), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 else -> {

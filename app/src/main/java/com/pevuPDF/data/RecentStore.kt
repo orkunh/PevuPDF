@@ -10,7 +10,8 @@ data class RecentFile(
     val size: Long,
     val lastOpened: Long,
     val favorite: Boolean = false,
-)
+    val modifiedAt: Long = 0,
+) { val displayDate: Long get() = if (lastOpened > 0) lastOpened else modifiedAt }
 
 /** Son kullanılanlar, favoriler ve tema tercihi. Yalnızca URI ve meta veri saklanır, dosya içeriği saklanmaz. */
 class RecentStore(context: Context) {
@@ -30,6 +31,7 @@ class RecentStore(context: Context) {
                 size = o.optLong("size", -1),
                 lastOpened = o.optLong("last", 0),
                 favorite = o.optBoolean("fav", false),
+                modifiedAt = o.optLong("modified", 0),
             )
         }.sortedByDescending { it.lastOpened }
     } catch (e: Exception) {
@@ -38,10 +40,10 @@ class RecentStore(context: Context) {
 
     fun save(list: List<RecentFile>) {
         val arr = JSONArray()
-        list.take(200).forEach {
+        (list.filter { it.favorite } + list.filterNot { it.favorite }.take(200)).distinctBy { it.uri }.forEach {
             arr.put(JSONObject().apply {
                 put("uri", it.uri); put("name", it.name); put("size", it.size)
-                put("last", it.lastOpened); put("fav", it.favorite)
+                put("last", it.lastOpened); put("fav", it.favorite); put("modified", it.modifiedAt)
             })
         }
         prefs.edit().putString("recents", arr.toString()).apply()

@@ -14,6 +14,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Sort
+import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.automirrored.outlined.MergeType
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -73,7 +75,7 @@ private fun ActionTile(icon: ImageVector, title: String, modifier: Modifier = Mo
 
 @Composable
 fun HomeScreen(recents: List<RecentFile>, actions: FileActions, onOpenPdf: () -> Unit, onMerge: () -> Unit,
-    onTool: (Int) -> Unit, onSettings: () -> Unit) {
+    onTool: (Int) -> Unit, onSettings: () -> Unit, onStorage: () -> Unit = {}, indexing: Boolean = false, storageAccess: Boolean = false, onRefresh: () -> Unit = {}) {
     var query by rememberSaveable { mutableStateOf("") }
     var favorites by rememberSaveable { mutableStateOf(false) }
     var grid by rememberSaveable { mutableStateOf(false) }
@@ -105,6 +107,7 @@ fun HomeScreen(recents: List<RecentFile>, actions: FileActions, onOpenPdf: () ->
                 ActionTile(Icons.AutoMirrored.Outlined.MergeType, t(R.string.ui_6ab6d7fabc), Modifier.weight(1f), onMerge)
             }
         }
+        item { StorageAccessRow(onStorage, indexing, storageAccess, onRefresh) }
         item { LibraryControls(favorites, { favorites = it }, grid, { grid = !grid }, files.size) }
         if (files.isEmpty()) item { EmptyLibrary(query, favorites, onOpenPdf) }
         if (grid) items(files.chunked(columns), key = { it.first().uri }) { pair ->
@@ -121,10 +124,10 @@ private fun LibraryControls(favorites: Boolean, onFavorites: (Boolean) -> Unit, 
     Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(!favorites, { onFavorites(false) }, label = { Text(t(R.string.ui_23a9eaaf83)) })
+                FilterChip(!favorites, { onFavorites(false) }, label = { Text(t(R.string.library_all)) })
                 FilterChip(favorites, { onFavorites(true) }, label = { Text(t(R.string.ui_13e9f8c058)) }, leadingIcon = { Icon(Icons.Outlined.StarBorder, null, Modifier.size(16.dp)) })
             }
-            IconButton(onClick = onGrid) { Icon(if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView,
+            IconButton(onClick = onGrid) { Icon(if (grid) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.GridView,
                 if (grid) t(R.string.ui_1171b5487b) else t(R.string.ui_9d753347f2)) }
         }
         Text(t(R.string.documents_count, count), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -146,7 +149,7 @@ private fun EmptyLibrary(query: String, favorites: Boolean, onOpen: () -> Unit) 
 }
 
 @Composable
-fun FilesScreen(recents: List<RecentFile>, actions: FileActions, onSettings: () -> Unit, onOpenPdf: () -> Unit) {
+fun FilesScreen(recents: List<RecentFile>, actions: FileActions, onSettings: () -> Unit, onOpenPdf: () -> Unit, onStorage: () -> Unit = {}, indexing: Boolean = false, storageAccess: Boolean = false, onRefresh: () -> Unit = {}) {
     var query by rememberSaveable { mutableStateOf("") }
     var favorites by rememberSaveable { mutableStateOf(false) }
     var grid by rememberSaveable { mutableStateOf(false) }
@@ -154,7 +157,7 @@ fun FilesScreen(recents: List<RecentFile>, actions: FileActions, onSettings: () 
     val sortLocale = LocalConfiguration.current.locales[0]
     val collator = remember(sortLocale) { java.text.Collator.getInstance(sortLocale) }
     val filtered = recents.filter { (!favorites || it.favorite) && it.name.contains(query, true) }
-        .let { if (sortName) it.sortedWith { a, b -> collator.compare(a.name, b.name) } else it.sortedByDescending { f -> f.lastOpened } }
+        .let { if (sortName) it.sortedWith { a, b -> collator.compare(a.name, b.name) } else it.sortedByDescending { f -> f.displayDate } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
         item {
             LibraryHeader(t(R.string.ui_36e14d97cf), onSettings)
@@ -163,13 +166,14 @@ fun FilesScreen(recents: List<RecentFile>, actions: FileActions, onSettings: () 
                 Icon(Icons.Outlined.PhoneAndroid, null, tint = MaterialTheme.colorScheme.primary)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
                     Text(t(R.string.ui_1e9c199613), fontWeight = FontWeight.SemiBold)
-                    Text(t(R.string.ui_ba36ba911f), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(t(R.string.library_all), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(onClick = onOpenPdf) { Text(t(R.string.ui_7f8c65044d)) }
             }
+            StorageAccessRow(onStorage, indexing, storageAccess, onRefresh)
             LibraryControls(favorites, { favorites = it }, grid, { grid = !grid }, filtered.size)
             TextButton(onClick = { sortName = !sortName }, modifier = Modifier.padding(start = 12.dp)) {
-                Icon(Icons.Outlined.Sort, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                Icon(Icons.AutoMirrored.Outlined.Sort, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                 Text(if (sortName) t(R.string.ui_e25e294bd3) else t(R.string.ui_1c5aac820f))
             }
         }
@@ -241,5 +245,16 @@ fun SettingsScreen(themeMode: Int, onTheme: (Int) -> Unit, onPrivacy: () -> Unit
         Text(BuildConfig.DEVELOPER_NAME, Modifier.padding(top = 12.dp), fontSize = 12.sp)
         Text(BuildConfig.SUPPORT_EMAIL, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.app_version, BuildConfig.VERSION_NAME), Modifier.padding(top = 24.dp, bottom = 16.dp), fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
+    }
+}
+
+@Composable
+private fun StorageAccessRow(onStorage: () -> Unit, indexing: Boolean, access: Boolean, onRefresh: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (indexing) { CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Text(t(R.string.library_scan)) }
+        else TextButton(onClick = if (access) onRefresh else onStorage) {
+            Icon(if (access) Icons.Outlined.Refresh else Icons.Outlined.FolderOpen, null)
+            Spacer(Modifier.width(8.dp)); Text(t(if (access) R.string.library_refresh else R.string.library_access))
+        }
     }
 }

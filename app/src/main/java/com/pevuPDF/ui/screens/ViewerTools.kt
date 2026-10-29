@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.NoteAdd
+import androidx.compose.material.icons.automirrored.outlined.RotateRight
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.*
@@ -71,13 +73,13 @@ fun PageManager(doc: DocState, onClose: () -> Unit, onApply: (List<Int>, Map<Int
                     Text(if (selected.isEmpty()) t(R.string.ui_065923c07c) else t(R.string.selected_pages, selected.size),
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        ToolButton(Icons.Outlined.RotateRight, t(R.string.ui_b7b08d2989), selected.isNotEmpty()) {
+                        ToolButton(Icons.AutoMirrored.Outlined.RotateRight, t(R.string.ui_b7b08d2989), selected.isNotEmpty()) {
                             selected.forEach { rotations[it] = ((rotations[it] ?: 0) + 1) % 4 }
                         }
                         ToolButton(Icons.Outlined.DeleteOutline, t(R.string.ui_f698e9b40f), selected.isNotEmpty() && selected.size < order.size) { deleteConfirm = true }
                         ToolButton(Icons.Outlined.ContentCut, t(R.string.ui_69ac3e797f), selected.isNotEmpty()) { onExtract(order.filter { it in selected }, rotations.toMap()); onClose() }
                         ToolButton(Icons.Outlined.SwapVert, t(R.string.ui_1d16de29e8), selected.size == 1) { showMove = true }
-                        ToolButton(Icons.Outlined.NoteAdd, t(R.string.ui_7cc754e67f), !dirty) { onClose(); onAppend() }
+                        ToolButton(Icons.AutoMirrored.Outlined.NoteAdd, t(R.string.ui_7cc754e67f), !dirty) { onClose(); onAppend() }
                     }
                 }
             }

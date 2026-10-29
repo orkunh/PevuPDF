@@ -23,8 +23,8 @@ android {
         applicationId = "com.pevuPDF"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.10.1"
+        versionCode = 12
+        versionName = "0.11.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEVELOPER_NAME", quoted(releaseMetadata.getProperty("developerName")))
         buildConfigField("String", "SUPPORT_EMAIL", quoted(releaseMetadata.getProperty("supportEmail")))

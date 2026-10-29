@@ -1,0 +1,13 @@
+<resources>
+    <string name="content_title">Edit content</string>
+    <string name="content_hint">Tap a text or image box to edit it. Changes apply to your working copy; use Save as to export.</string>
+    <string name="content_error">Content could not be read.</string>
+    <string name="content_forms">Grouped form content and vertical text cannot be edited here yet.</string>
+    <string name="content_empty">No editable text or image objects were found. Scanned text is part of an image; use OCR to extract it.</string>
+    <string name="content_text">Replacement text</string>
+    <string name="content_apply">Apply text</string>
+    <string name="content_replace_image">Replace image</string>
+    <string name="content_delete">Delete selected object</string>
+    <string name="content_delete_confirm">Remove this text or image occurrence from the working copy? You can undo this change.</string>
+    <string name="content_saving">Updating PDF content…</string>
+</resources>

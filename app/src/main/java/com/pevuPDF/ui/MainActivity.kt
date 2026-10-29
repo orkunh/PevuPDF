@@ -47,6 +47,11 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handle(intent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        vm.refreshLibrary()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -80,6 +85,7 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
     var showSettings by remember { mutableStateOf(false) }
     var importImages by remember { mutableStateOf(emptyList<Uri>()) }
     var showPrivacy by remember { mutableStateOf(false) }
+    var storageRationale by remember { mutableStateOf(false) }
     var clearHistory by remember { mutableStateOf(false) }
 
     SideEffect {
@@ -96,6 +102,11 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
     }
     LaunchedEffect(state.doc == null) { if (state.doc == null) fullscreen = false }
 
+    val storageLegacy = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.refreshLibrary() }
+    val library = (state.devicePdfs.map { file ->
+        state.recents.firstOrNull { it.uri == file.uri }?.let { file.copy(lastOpened = it.lastOpened, favorite = it.favorite) } ?: file
+    } + state.recents.filterNot { it.uri.contains(".devicepdfs/") }).distinctBy { it.uri }.sortedByDescending { it.displayDate }
+    val requestStorage: () -> Unit = { storageRationale = true }
     val openPdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.open(uri) }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { importImages = it.distinct().take(100) }
     val mergePdfs = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { vm.merge(it) }
@@ -187,6 +198,8 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                     onText = vm::exportDocumentText,
                     onOcr = vm::recognizeText,
                     onPageChanged = vm::rememberPage,
+                    onLoadContent = vm::pageContent,
+                    onChangeContent = vm::changeContent,
                 )
             } else {
                 Scaffold(
@@ -215,8 +228,8 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                     Box(Modifier.padding(padding).fillMaxSize()) {
                         Crossfade(state.tab, label = "sekme") { tab ->
                             when (tab) {
-                                0 -> HomeScreen(state.recents, actions, openDocument, mergeDocuments, openTool, { showSettings = true })
-                                1 -> FilesScreen(state.recents, actions, { showSettings = true }, openDocument)
+                                0 -> HomeScreen(library, actions, openDocument, mergeDocuments, openTool, { showSettings = true }, requestStorage, state.indexing, state.storageAccess, vm::refreshLibrary)
+                                1 -> FilesScreen(library, actions, { showSettings = true }, openDocument, requestStorage, state.indexing, state.storageAccess, vm::refreshLibrary)
                                 else -> ToolsScreen(openTool, mergeDocuments, { showSettings = true })
                             }
                         }
@@ -248,6 +261,19 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
             if (showSettings) ModalBottomSheet(onDismissRequest = { showSettings = false }) {
                 SettingsScreen(state.themeMode, vm::setTheme, { showSettings = false; showPrivacy = true }, { showSettings = false; clearHistory = true })
             }
+            if (storageRationale) AlertDialog(onDismissRequest = { storageRationale = false },
+                title = { Text(t(R.string.library_access)) }, text = { Text(t(R.string.library_rationale)) },
+                confirmButton = { TextButton(onClick = {
+                    storageRationale = false
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        try { ctx.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + ctx.packageName))) }
+                        catch (_: android.content.ActivityNotFoundException) {
+                            try { ctx.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+                            catch (_: android.content.ActivityNotFoundException) { scope.launch { snack.showSnackbar(t(R.string.library_scan_failed)) } }
+                        }
+                    } else storageLegacy.launch(android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                }) { Text(t(R.string.library_allow)) } },
+                dismissButton = { TextButton(onClick = { storageRationale = false }) { Text(t(R.string.library_cancel)) } })
             if (showPrivacy) PrivacyDialog { showPrivacy = false }
             if (clearHistory) AlertDialog(onDismissRequest = { clearHistory = false }, title = { Text(t(R.string.ui_d5625fe5c9)) },
                 text = { Text(t(R.string.ui_2faaffab20)) },

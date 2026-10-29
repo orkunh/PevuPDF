@@ -1,3 +1,10 @@
+## 0.11.0 (12)
+- İsteğe bağlı cihaz PDF taraması; paylaşılan birimler, izin gerekçesi ve Android dosya erişimi ekranı.
+- Ana Sayfa/Dosyalar içinde tüm erişilebilir PDF’ler; favoriler, yenileme, gerçek açılma ve değiştirilme tarihi ayrımı.
+- Metin/görsel nesnesi seçme; mevcut metni değiştirme, görsel yenileme/silme. Gerçek içerik operatörleri güncellenir; geri alma ve çalışma kopyası korunur.
+- Eski PDFBox renk ve Compose yönlü ikon API uyarıları giderildi.
+- Gizlilik sayfası ve Play izin beyanı güncellendi.
+
 # 0.10.1
 
 - Uygulama dili seçicisi kaldırıldı; dil doğrudan cihaz ayarlarından alınır.

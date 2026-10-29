@@ -33,6 +33,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.NoteAdd
+import androidx.compose.material.icons.automirrored.outlined.RotateRight
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.Redo
@@ -142,6 +144,8 @@ fun ViewerScreen(
     onText: () -> Unit,
     onOcr: (Int) -> Unit,
     onPageChanged: (Int) -> Unit,
+    onLoadContent: suspend (Int) -> com.pevuPDF.data.PdfContentPage,
+    onChangeContent: (Int, Int, String?, android.net.Uri?) -> Unit,
 ) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -157,6 +161,8 @@ fun ViewerScreen(
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmClose by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
+    var contentPage by remember { mutableStateOf<Int?>(null) }
+    contentPage?.let { page -> ContentEditorSheet(doc, page, onLoadContent, onChangeContent) { contentPage = null } }
     var editing by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf(false) }
     var markTool by remember { mutableStateOf<MarkTool?>(null) }
@@ -249,10 +255,11 @@ fun ViewerScreen(
                 Column(Modifier.navigationBarsPadding()) {
                     if (editing) {
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                            ToolButton(Icons.Outlined.RotateRight, t(R.string.ui_b7b08d2989)) { onRotate(current) }
+                            ToolButton(Icons.Outlined.FindReplace, t(R.string.content_title)) { contentPage = current }
+                            ToolButton(Icons.AutoMirrored.Outlined.RotateRight, t(R.string.ui_b7b08d2989)) { onRotate(current) }
                             ToolButton(Icons.Outlined.DeleteOutline, t(R.string.ui_f698e9b40f), doc.pageCount > 1) { confirmDelete = true }
                             ToolButton(Icons.Outlined.ContentCut, t(R.string.ui_69ac3e797f)) { onExtract(current) }
-                            ToolButton(Icons.Outlined.NoteAdd, t(R.string.ui_7cc754e67f), onClick = onAppend)
+                            ToolButton(Icons.AutoMirrored.Outlined.NoteAdd, t(R.string.ui_7cc754e67f), onClick = onAppend)
                             ToolButton(Icons.Outlined.TextFields, t(R.string.ui_06455df7d3)) { annotate(MarkTool.TEXT) }
                         }
                         HorizontalDivider(Modifier.padding(top = 8.dp))

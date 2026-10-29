@@ -46,6 +46,9 @@ data class UiState(
     val doc: DocState? = null,
     val busy: String? = null,
     val recents: List<RecentFile> = emptyList(),
+    val devicePdfs: List<RecentFile> = emptyList(),
+    val indexing: Boolean = false,
+    val storageAccess: Boolean = false,
     val themeMode: Int = 0,
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
@@ -87,6 +90,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val recovery = session.load()
             if (_state.value.doc == null && _state.value.busy == null) _state.update { it.copy(recovery = recovery) }
+        }
+    }
+
+    private var scanJob: Job? = null
+    fun refreshLibrary() {
+        if (scanJob?.isActive == true) return
+        val app = getApplication<Application>()
+        val granted = DevicePdfLibrary.hasAccess(app)
+        _state.update { it.copy(storageAccess = granted, indexing = granted, devicePdfs = if (granted) it.devicePdfs else emptyList()) }
+        if (!granted) return
+        scanJob = viewModelScope.launch {
+            try {
+                val files = withContext(Dispatchers.IO) { DevicePdfLibrary.scan(app) }
+                _state.update { it.copy(devicePdfs = files) }
+            } catch (e: CancellationException) { throw e }
+            catch (_: Exception) { say(t(R.string.library_scan_failed)) }
+            finally { _state.update { it.copy(indexing = false) } }
         }
     }
 
@@ -251,6 +271,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun rotatePages(pages: Set<Int>) = edit(t(R.string.ui_2caa4fa115), pages.minOrNull() ?: 0) { repo.rotatePages(it, pages) }
     fun deletePages(pages: Set<Int>) = edit(t(R.string.ui_f25287067e), pages.minOrNull() ?: 0) { repo.deletePages(it, pages) }
     fun annotate(page: Int, marks: List<PageMark>) = edit(t(R.string.ui_ff65944483), page) { repo.annotate(it, page, marks) }
+    suspend fun pageContent(page: Int): PdfContentPage {
+        val doc = _state.value.doc ?: return PdfContentPage(emptyList(), false)
+        return repo.content(doc.file, page)
+    }
+    fun changeContent(page: Int, id: Int, text: String?, image: Uri?) = edit(t(R.string.content_saving), page) {
+        repo.changeContent(it, page, id, text, image)
+    }
     suspend fun search(query: String): List<SearchHit> {
         val doc = _state.value.doc ?: return emptyList()
         return repo.search(doc.file, query)
@@ -393,7 +420,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     suspend fun thumbnail(uri: String): Bitmap? = repo.thumbnail(uri)
 
-    fun toggleFavorite(f: RecentFile) = updateRecents { list -> list.map { if (it.uri == f.uri) it.copy(favorite = !it.favorite) else it } }
+    fun toggleFavorite(f: RecentFile) = updateRecents { list ->
+        if (list.none { it.uri == f.uri }) list + f.copy(favorite = true)
+        else list.map { if (it.uri == f.uri) it.copy(favorite = !it.favorite) else it }
+    }
 
     fun removeRecent(f: RecentFile) = updateRecents { list -> list.filter { it.uri != f.uri } }
 

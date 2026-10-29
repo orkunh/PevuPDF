@@ -205,6 +205,27 @@ class PdfRepository(private val context: Context) {
         }
     }
 
+    suspend fun content(src: File, page: Int): PdfContentPage = withContext(Dispatchers.IO) {
+        PDDocument.load(src, mem).use { detectContent(it, page) }
+    }
+    suspend fun changeContent(src: File, page: Int, id: Int, text: String?, image: Uri?): File = withContext(Dispatchers.IO) {
+        val bytes = image?.let { uri -> resolver.openInputStream(uri)?.use { input ->
+            val limit = 24 * 1024 * 1024
+            val data = input.readBytesLimited(limit)
+            data
+        } ?: throw java.io.IOException("Image unavailable") }
+        val out = newWork()
+        try { PDDocument.load(src, mem).use { editContent(it, page, id, text, bytes); it.save(out) }; out }
+        catch (error: Throwable) { out.delete(); throw error }
+    }
+    private fun java.io.InputStream.readBytesLimited(limit: Int): ByteArray {
+        val output = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        while (true) { val count = read(buffer); if (count < 0) break
+            require(output.size() + count <= limit) { "Image exceeds 24 MB" }; output.write(buffer, 0, count) }
+        return output.toByteArray()
+    }
+
     suspend fun annotate(src: File, page: Int, marks: List<PageMark>): File = withContext(Dispatchers.IO) {
         viaPdfBox(src) { markDocument(it, page, marks) }
     }

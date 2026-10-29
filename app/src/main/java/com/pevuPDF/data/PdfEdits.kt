@@ -6,6 +6,8 @@ import com.pevuPDF.R
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.font.PDType0Font
+import com.tom_roush.pdfbox.pdmodel.graphics.color.PDColor
+import com.tom_roush.pdfbox.pdmodel.graphics.color.PDDeviceRGB
 import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.util.Matrix
@@ -79,6 +81,9 @@ internal fun markDocument(document: PDDocument, index: Int, marks: List<PageMark
     fun point(p: PagePoint) = pdfPoint(p, box.width, box.height, rotation).let {
         PagePoint(it.x + box.lowerLeftX, it.y + box.lowerLeftY)
     }
+    fun rgb(red: Int, green: Int, blue: Int) = PDColor(
+        floatArrayOf(red / 255f, green / 255f, blue / 255f), PDDeviceRGB.INSTANCE,
+    )
     val font = if (marks.any { it.tool == MarkTool.TEXT }) {
         val fontFile = listOf("/system/fonts/Roboto-Regular.ttf", "/system/fonts/NotoSans-Regular.ttf")
             .map(::File).firstOrNull { it.isFile } ?: throw PdfException(t(R.string.ui_d84be8f569))
@@ -92,15 +97,15 @@ internal fun markDocument(document: PDDocument, index: Int, marks: List<PageMark
                 strokingAlphaConstant = if (highlight) 0.3f else 1f
                 nonStrokingAlphaConstant = 1f
             })
-            if (highlight) stream.setStrokingColor(255, 202, 40)
-            else if (mark.tool == MarkTool.SIGNATURE) stream.setStrokingColor(25, 35, 55)
-            else stream.setStrokingColor(25, 96, 210)
+            if (highlight) stream.setStrokingColor(rgb(255, 202, 40))
+            else if (mark.tool == MarkTool.SIGNATURE) stream.setStrokingColor(rgb(25, 35, 55))
+            else stream.setStrokingColor(rgb(25, 96, 210))
             stream.setLineWidth(displayWidth * if (highlight) 0.028f else 0.0035f)
             stream.setLineCapStyle(1)
             stream.setLineJoinStyle(1)
             val first = point(mark.points.first())
             if (mark.tool == MarkTool.TEXT && font != null) {
-                stream.setNonStrokingColor(25, 96, 210)
+                stream.setNonStrokingColor(rgb(25, 96, 210))
                 stream.beginText()
                 val nominalSize = displayWidth * 0.025f
                 val textWidth = font.getStringWidth(mark.text) / 1000f * nominalSize

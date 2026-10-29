@@ -1,0 +1,10 @@
+<resources>
+    <string name="library_access">Find device PDFs</string>
+    <string name="library_rationale">Allow access to shared storage to find and manage PDFs in your device folders. Files stay on this device. Private app folders are excluded. You can also open individual PDFs without this access.</string>
+    <string name="library_scan_failed">Some device folders could not be scanned. Check file access and refresh.</string>
+    <string name="library_scan">Scanning PDFs…</string>
+    <string name="library_all">All PDFs</string>
+    <string name="library_refresh">Refresh device PDFs</string>
+    <string name="library_allow">Allow access</string>
+    <string name="library_cancel">Later</string>
+</resources>

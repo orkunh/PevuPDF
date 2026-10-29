@@ -86,8 +86,8 @@ fun FileMenu(file: RecentFile, actions: FileActions) {
                 text = { Text(if (file.favorite) t(R.string.ui_3e7cd14ed0) else t(R.string.ui_b6954cdcb7)) },
                 onClick = { open = false; actions.favorite(file) })
             DropdownMenuItem(text = { Text(t(R.string.ui_03b721bb2e)) }, onClick = { open = false; actions.share(file) })
-            DropdownMenuItem(text = { Text(t(R.string.ui_2de7525d28)) }, onClick = { open = false; actions.rename(file) })
-            DropdownMenuItem(text = { Text(t(R.string.ui_fe4b27a3fb)) }, onClick = { open = false; actions.remove(file) })
+            if (!file.uri.contains(".devicepdfs/")) DropdownMenuItem(text = { Text(t(R.string.ui_2de7525d28)) }, onClick = { open = false; actions.rename(file) })
+            if (!file.uri.contains(".devicepdfs/")) DropdownMenuItem(text = { Text(t(R.string.ui_fe4b27a3fb)) }, onClick = { open = false; actions.remove(file) })
         }
     }
 }
@@ -112,7 +112,7 @@ fun FileCard(file: RecentFile, actions: FileActions, modifier: Modifier = Modifi
             Column(Modifier.weight(1f)) {
                 Text(file.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 val size = if (file.size >= 0) Formatter.formatShortFileSize(ctx, file.size) else "—"
-                Text("$size • ${formatDate(file.lastOpened)}", maxLines = 1, overflow = TextOverflow.Ellipsis,
+                Text("$size • ${formatDate(file.displayDate)}", maxLines = 1, overflow = TextOverflow.Ellipsis,
                     fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             FileMenu(file, actions)
@@ -132,7 +132,7 @@ fun FileRow(file: RecentFile, actions: FileActions) {
         Column(Modifier.weight(1f)) {
             Text(file.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
             val size = if (file.size >= 0) Formatter.formatShortFileSize(ctx, file.size) else "—"
-            Text("$size • ${formatDate(file.lastOpened)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("$size • ${formatDate(file.displayDate)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (file.favorite) Icon(Icons.Default.Star, t(R.string.ui_1672975650), tint = Red, modifier = Modifier.size(18.dp))
         FileMenu(file, actions)

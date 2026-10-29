@@ -1,4 +1,4 @@
-# Pevu PDF v0.10.1
+# Pevu PDF v0.11.0
 
 Cihaz dilini otomatik izleyen Türkçe ve İngilizce arayüz, çevrimdışı rehber ve destek/mağaza kısayolları vardır. Başka uygulamalardan PDF paylaşarak açabilir veya birden fazla PDF birleştirebilirsiniz. [CepRapor karşılaştırması](docs/CEPRAPOR-COMPARISON.md) uygulanan geliştirmeleri ve dil kapsamını açıklar.
 
@@ -15,6 +15,14 @@ Cihaz dilini otomatik izleyen Türkçe ve İngilizce arayüz, çevrimdışı reh
 ## Mimari
 `ui/` (Compose ekranlar, `AppViewModel`) → `data/PdfRepository` (PDFBox + JNI) → `PdfCraftNative` → `rust-bridge` (lopdf).
 Çalışma kopyaları `cacheDir/work` içindedir. Son tamamlanan belge sürümü ve açık sayfa, uygulamanın özel `filesDir/session` alanında atomik olarak saklanır; açılışta devam etme veya bırakma seçeneği sunulur. Geri al/ileri al geçmişi yalnızca aktif oturum içindedir.
+
+## Cihaz dosyaları ve içerik düzenleme
+
+Ana Sayfa ve Dosyalar, isteğe bağlı cihaz dosya erişimi verildiğinde paylaşılan depolamadaki PDF’leri listeler. İzin verilmeden sistem seçicisiyle belge açma çalışır. Özel uygulama klasörleri taranmaz. Liste yenileme ve uygulamaya dönüşte yeniden tarama vardır; dosya içerikleri sunucuya gönderilmez.
+
+Düzenle → İçeriği düzenle ile metin/görsel kutusuna dokunun. Mevcut metni değiştirin veya seçili görseli yenileyin/silin. İşlem orijinal PDF içerik operatörünü değiştirir; beyaz kaplama kullanmaz. Yeni metin gömülü sistem fontuyla, orijinal alanı aşmamak için gerekirse küçültülerek yazılır. Diğer metinlerin konumu korunur. Aynı görsel kaynağının diğer kullanımları değişmez. Geri al/ileri al ve Farklı kaydet desteklenir. Gruplanmış Form XObject içeriği, dikey yazı ve tarama görseli içindeki yazılar doğrudan metin olarak düzenlenmez; tarama için OCR metin çıkarımı kullanılabilir. Acrobat Pro’nun tüm özellikleriyle eşdeğer değildir.
+
+Play yüklemeden önce [geniş dosya erişimi beyanını](play-store/ALL-FILES-ACCESS.md) tamamlayın.
 
 ## Arayüz ve araçlar
 
