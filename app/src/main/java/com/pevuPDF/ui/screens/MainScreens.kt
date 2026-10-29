@@ -75,7 +75,7 @@ private fun ActionTile(icon: ImageVector, title: String, modifier: Modifier = Mo
 
 @Composable
 fun HomeScreen(recents: List<RecentFile>, actions: FileActions, onOpenPdf: () -> Unit, onMerge: () -> Unit,
-    onTool: (Int) -> Unit, onSettings: () -> Unit, onStorage: () -> Unit = {}, indexing: Boolean = false, storageAccess: Boolean = false, onRefresh: () -> Unit = {}) {
+    onTool: (Int) -> Unit, onSettings: () -> Unit, onStorage: () -> Unit = {}, indexing: Boolean = false, storageAccess: Boolean = false, onRefresh: () -> Unit = {}, adContent: @Composable () -> Unit = {}) {
     var query by rememberSaveable { mutableStateOf("") }
     var favorites by rememberSaveable { mutableStateOf(false) }
     var grid by rememberSaveable { mutableStateOf(false) }
@@ -107,6 +107,7 @@ fun HomeScreen(recents: List<RecentFile>, actions: FileActions, onOpenPdf: () ->
                 ActionTile(Icons.AutoMirrored.Outlined.MergeType, t(R.string.ui_6ab6d7fabc), Modifier.weight(1f), onMerge)
             }
         }
+        item(key = "home_native_ad") { if (query.isEmpty() && !favorites) adContent() }
         item { StorageAccessRow(onStorage, indexing, storageAccess, onRefresh) }
         item { LibraryControls(favorites, { favorites = it }, grid, { grid = !grid }, files.size) }
         if (files.isEmpty()) item { EmptyLibrary(query, favorites, onOpenPdf) }
@@ -224,7 +225,7 @@ fun ToolsScreen(onTool: (Int) -> Unit, onMerge: () -> Unit, onSettings: () -> Un
 }
 
 @Composable
-fun SettingsScreen(themeMode: Int, onTheme: (Int) -> Unit, onPrivacy: () -> Unit, onClearHistory: () -> Unit) {
+fun SettingsScreen(themeMode: Int, onTheme: (Int) -> Unit, onPrivacy: () -> Unit, onClearHistory: () -> Unit, adPrivacyRequired: Boolean = false, onAdPrivacy: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(24.dp)) {
         Text(t(R.string.ui_80ad54ad05), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(t(R.string.ui_e1b0af0c14), Modifier.padding(top = 24.dp, bottom = 8.dp), fontWeight = FontWeight.SemiBold)
@@ -241,6 +242,7 @@ fun SettingsScreen(themeMode: Int, onTheme: (Int) -> Unit, onPrivacy: () -> Unit
             Modifier.padding(top = 8.dp), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = onPrivacy) { Text(t(R.string.ui_90ff2f4ac4)) }
         TextButton(onClick = onClearHistory) { Text(t(R.string.ui_d78bf9b175)) }
+        if (adPrivacyRequired) TextButton(onClick = onAdPrivacy) { Text(t(R.string.ad_privacy_options)) }
         SettingsExtras()
         Text(BuildConfig.DEVELOPER_NAME, Modifier.padding(top = 12.dp), fontSize = 12.sp)
         Text(BuildConfig.SUPPORT_EMAIL, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

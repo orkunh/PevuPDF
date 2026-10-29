@@ -17,6 +17,6 @@
     <string name="guide_password_body">Save protected copy creates a PDF with an opening password. Regular Save as on an unlocked PDF creates a copy without a password. Passwords are not stored; keep them somewhere safe.</string>
     <string name="guide_ocr_title">5. Recognize text and export</string>
     <string name="guide_ocr_body">OCR processes the current page on your device using the bundled Latin text model. Check the recognized text before using it. OCR does not support every writing system. Export tools can save page images, a ZIP or document text.</string>
-    <string name="about_description">A document reader and editor with local processing, page tools, visual signatures and text recognition. No account or advertising.</string>
+    <string name="about_description">A document reader and editor with local processing, page tools, visual signatures and text recognition. No account required. Home may show a clearly labeled advertisement.</string>
     <string name="about_libraries">Built with Android Jetpack Compose, PDFBox Android (Apache 2.0), Bouncy Castle and Google ML Kit. A drawn signature is a visual mark, not a certificate-based digital signature.</string>
 </resources>

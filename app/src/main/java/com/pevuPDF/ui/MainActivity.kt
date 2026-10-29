@@ -2,6 +2,8 @@ package com.pevuPDF.ui
 
 import com.pevuPDF.t
 import com.pevuPDF.R
+import com.pevuPDF.ads.HomeAdsController
+import com.pevuPDF.ads.HomeNativeAdCard
 
 import android.content.Intent
 import android.graphics.Color as AndroidColor
@@ -40,11 +42,18 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
+    private lateinit var homeAds: HomeAdsController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { PevuApp(vm, this) }
+        homeAds = HomeAdsController(this)
+        setContent { PevuApp(vm, this, homeAds) }
         if (savedInstanceState == null) handle(intent)
+    }
+
+    override fun onDestroy() {
+        if (::homeAds.isInitialized) homeAds.close()
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -74,7 +83,7 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
+fun PevuApp(vm: AppViewModel, activity: ComponentActivity, homeAds: HomeAdsController) {
     val state by vm.state.collectAsStateWithLifecycle()
     val dark = isDark(state.themeMode)
     val snack = remember { SnackbarHostState() }
@@ -87,6 +96,10 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
     var showPrivacy by remember { mutableStateOf(false) }
     var storageRationale by remember { mutableStateOf(false) }
     var clearHistory by remember { mutableStateOf(false) }
+
+    val homeEligible = state.doc == null && state.tab == 0 && state.busy == null && state.recovery == null &&
+        state.passwordRequest == null && !showSettings && !showPrivacy && !storageRationale && !clearHistory && importImages.isEmpty()
+    LaunchedEffect(homeEligible) { homeAds.setHomeVisible(homeEligible) }
 
     SideEffect {
         val transparent = AndroidColor.TRANSPARENT
@@ -228,7 +241,7 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                     Box(Modifier.padding(padding).fillMaxSize()) {
                         Crossfade(state.tab, label = "sekme") { tab ->
                             when (tab) {
-                                0 -> HomeScreen(library, actions, openDocument, mergeDocuments, openTool, { showSettings = true }, requestStorage, state.indexing, state.storageAccess, vm::refreshLibrary)
+                                0 -> HomeScreen(library, actions, openDocument, mergeDocuments, openTool, { showSettings = true }, requestStorage, state.indexing, state.storageAccess, vm::refreshLibrary) { HomeNativeAdCard(homeAds.nativeAd) }
                                 1 -> FilesScreen(library, actions, { showSettings = true }, openDocument, requestStorage, state.indexing, state.storageAccess, vm::refreshLibrary)
                                 else -> ToolsScreen(openTool, mergeDocuments, { showSettings = true })
                             }
@@ -259,7 +272,7 @@ fun PevuApp(vm: AppViewModel, activity: ComponentActivity) {
                 RenameDialog(f, onConfirm = { vm.rename(f, it); renaming = null }, onDismiss = { renaming = null })
             }
             if (showSettings) ModalBottomSheet(onDismissRequest = { showSettings = false }) {
-                SettingsScreen(state.themeMode, vm::setTheme, { showSettings = false; showPrivacy = true }, { showSettings = false; clearHistory = true })
+                SettingsScreen(state.themeMode, vm::setTheme, { showSettings = false; showPrivacy = true }, { showSettings = false; clearHistory = true }, homeAds.privacyOptionsRequired, homeAds::showPrivacyOptions)
             }
             if (storageRationale) AlertDialog(onDismissRequest = { storageRationale = false },
                 title = { Text(t(R.string.library_access)) }, text = { Text(t(R.string.library_rationale)) },

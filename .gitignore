@@ -13,3 +13,5 @@ release-final/
 .idea/
 .openai/
 **/.git/
+
+admob.properties

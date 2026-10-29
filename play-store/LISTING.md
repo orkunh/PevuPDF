@@ -20,7 +20,7 @@ Pevu PDF ile belgelerini telefonunda oku, not ekle ve düzenle. Sade dosya gör�
 • Cihazdaki Latin OCR modeliyle taranmış sayfadan metin tanı.
 • Değişiklikleri geri al; açık belgeye daha sonra devam et.
 
-Belge işlemleri cihazında yapılır. Hesap veya reklam yoktur. Cihazındaki PDF’leri isteğe bağlı dosya erişim izniyle bul ve yönet; izin vermeden Android dosya seçicisinden tek tek belge açabilirsin. Mevcut metin bloklarını ve görselleri seçip değiştirebilirsin. Gruplanmış form içeriği ve dikey metinler henüz desteklenmez.
+Belge işlemleri cihazında yapılır. Hesap gerekmez. Ana Sayfa’da açıkça etiketlenmiş reklam gösterilebilir; PDF okuma ve düzenleme ekranları reklamsızdır. Cihazındaki PDF’leri isteğe bağlı dosya erişim izniyle bul ve yönet; izin vermeden Android dosya seçicisinden tek tek belge açabilirsin. Mevcut metin bloklarını ve görselleri seçip değiştirebilirsin. Gruplanmış form içeriği ve dikey metinler henüz desteklenmez.
 
 İmza görsel işarettir; sertifikalı dijital imza değildir. Eklenen işaretler PDF sayfasına işlenir. Mevcut PDF metnini değiştirme desteklenmez. OCR doğruluğu belge kalitesine bağlıdır.
 

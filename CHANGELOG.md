@@ -1,3 +1,9 @@
+## 0.12.0 (14)
+- Ana Sayfa’da Reklam etiketli AdMob Native kartı; yüklenmezse boş alan gösterilmez.
+- UMP ile bölgesel rıza kontrolü, gerektiğinde Ayarlar’dan gizlilik tercihlerini yeniden açma.
+- Test derlemesinde resmi Google test reklam birimi; yayın sürümünde Pevu PDF birimi.
+- Reklam SDK’sı veri uygulamaları ve Play beyanları için gizlilik sayfası güncellendi.
+
 ## 0.11.1 (13)
 - Ayrı PDF metin operatörlerindeki bitişik harfler satır olarak birlikte seçilir ve düzenlenir.
 - Yeni metnin görünmemesine yol açan eksik font gömme düzeltildi; font alt kümesi açıkça tamamlanır.

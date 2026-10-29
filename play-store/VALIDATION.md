@@ -1,3 +1,17 @@
+# 30 Ekim 2026 — 0.12.0 (14)
+
+- Google Mobile Ads 25.5.0 ve UMP 4.0.0 entegrasyonu; Ana Sayfa’da tek Native kartı.
+- Debug daima Google’ın resmi Native test birimini kullanır. Release Pevu PDF’nin kayıtlı birimini kullanır. Eksik/test kimlikle Play bundle oluşturulması engellenir.
+- 11 JVM birim testi başarılı. 22 Android testi ve ayrı izin reddi testi geçti (toplam 23 Android kontrolü). Reklam etiketi/medya yerleşimi, gerçek PDF iş akışları ve test birimi koruması dahil.
+- OCR ayrıca emülatörün Wi-Fi ve mobil verisi kapalıyken çalıştırıldı ve başarılı oldu. Ağ izinleri artık reklamlara gerektiği için eski “INTERNET izni yok” test varsayımı kaldırıldı.
+- 303 İngilizce/Türkçe kaynak anahtarı ve format parametresi eşleşti.
+- Yayımlanan UMP mesajı SDK tarafından alındı. Emülatörün bölgesi için SDK IABTCF_gdprApplies=0 döndürdü.
+- Google test reklamı isteği “Unable to obtain a JavascriptEngine” yükleme hatası verdi. Gerçek reklam yaratıcı içeriğinin dolu kart görüntüsü bu test ortamında doğrulanamadı. Hata halinde kart/boş alan görünmediği ve PDF işlevlerinin kullanılabildiği doğrulandı. Canlı reklam birimine otomatik test isteği veya tıklama gönderilmedi.
+- Google SDK’sı başlatılmadan ve istek yapılmadan UMP canRequestAds kontrol edilir. Rıza formu yüklenirken PDF’ye geçilirse form belge üzerinde sonradan açılmaz. Faaliyet kapanınca reklam nesnesi yok edilir.
+- Reklamlı sürümün İngilizce/Türkçe gizlilik açıklaması yayımlandı: https://pevu-pdf-privacy.orkunhos.chatgpt.site/ . Önceki adres yeni adrese yönleniyor. Herkese açık erişim HTTP 200 ve güncel reklam açıklamasıyla kontrol edildi.
+
+## Önceki sürümlerin kontrolleri
+
 # 29 Ekim 2026 — 0.11.1 (13)
 
 - Debug derleme ve 11 JVM birim testi başarılı.

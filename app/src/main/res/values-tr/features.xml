@@ -17,6 +17,6 @@
     <string name="guide_password_body">Parolalı kaydet, açılış parolası isteyen PDF oluşturur. Parolası açılmış belgeyi normal Farklı kaydet ile kaydetmek parolasız kopya üretir. Parolalar saklanmaz; güvenli bir yerde tutun.</string>
     <string name="guide_ocr_title">5. Metin tanıma ve dışa aktarma</string>
     <string name="guide_ocr_body">OCR, açık sayfayı gömülü Latin metin modeliyle cihazda işler. Sonucu kullanmadan önce kontrol edin. Tüm yazı sistemleri desteklenmez. Dışa aktarma araçları sayfa görselleri, ZIP veya belge metni kaydedebilir.</string>
-    <string name="about_description">Yerel işleme, sayfa araçları, görsel imza ve metin tanıma sunan belge okuyucu ve düzenleyici. Hesap ve reklam yoktur.</string>
+    <string name="about_description">Yerel işleme, sayfa araçları, görsel imza ve metin tanıma sunan belge okuyucu ve düzenleyici. Hesap gerekmez. Ana Sayfa’da açıkça etiketlenmiş reklam gösterilebilir.</string>
     <string name="about_libraries">Android Jetpack Compose, PDFBox Android (Apache 2.0), Bouncy Castle ve Google ML Kit ile hazırlanmıştır. Çizilen imza görsel işarettir; sertifikalı dijital imza değildir.</string>
 </resources>

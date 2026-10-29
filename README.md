@@ -1,4 +1,4 @@
-# Pevu PDF v0.11.1
+# Pevu PDF v0.12.0
 
 Cihaz dilini otomatik izleyen Türkçe ve İngilizce arayüz, çevrimdışı rehber ve destek/mağaza kısayolları vardır. Başka uygulamalardan PDF paylaşarak açabilir veya birden fazla PDF birleştirebilirsiniz. [CepRapor karşılaştırması](docs/CEPRAPOR-COMPARISON.md) uygulanan geliştirmeleri ve dil kapsamını açıklar.
 
@@ -36,7 +36,7 @@ Play yüklemeden önce [geniş dosya erişimi beyanını](play-store/ALL-FILES-A
 - Üç seviyeli görsel sıkıştırma; metin ve sayfa yapısı korunur, çıktı büyürse orijinal boyut korunur. Büyük, maskeli ve saydam PDF görselleri değiştirilmez.
 - AES-256 ile parolalı kopya kaydetme ve doğru parola ile korumalı PDF açma. Parolalar kalıcı kaydedilmez; özel çalışma/kurtarma kopyası parolasızdır ve yedeklemeye kapalıdır.
 - Sayfayı PNG, tüm sayfaları PNG içeren ZIP, belge metnini UTF-8 TXT olarak dışa aktarma.
-- Uygulamaya gömülü Latin metin modeliyle cihazda OCR; sonuç seçilebilir, kopyalanabilir ve TXT kaydedilebilir. Modeli sonradan indirme gerekmez; uygulamanın INTERNET izni yoktur.
+- Uygulamaya gömülü Latin metin modeliyle cihazda OCR; sonuç seçilebilir, kopyalanabilir ve TXT kaydedilebilir. Modeli sonradan indirme gerekmez. İnternet reklam ve rıza mesajları için kullanılır; PDF içeriği reklam isteğine eklenmez.
 - Yazdırmada sayfa aralıkları, arka planda çıktı üretimi ve iptal desteği; aşırı uzun/geniş PDF sayfalarında bitmap bellek sınırı.
 
 İşaretler ve görsel imza PDF sayfa içeriğine eklenir; başka okuyucularda görüntülenir. Uygulamadan çıkmadan önce geri alınabilir; kaydedilen PDF yeniden açıldığında bağımsız düzenlenebilir yorum nesneleri olarak sunulmaz. Mevcut PDF metnini değiştirme ve otomatik metin seçimine bağlı vurgulama bu sürümde yoktur. OCR çıktısının doğruluğu sayfa kalitesine bağlıdır; sonuç kullanıcı tarafından kontrol edilmelidir.
@@ -61,3 +61,9 @@ PdfCraft upstream: MIT OR Apache-2.0; kendi marka/logoları ayrı koşullara tab
 
 - [ML Kit: cihazda metin tanıma ve gömülü model](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
 - [PDFBox şifreleme API'si](https://pdfbox.apache.org/2.0/cookbook/encryption.html)
+
+## Ana Sayfa reklamı
+
+Google Mobile Ads 25.5.0 ve UMP 4.0.0 kullanılır. Pevu PDF’nin herkese açık uygulama ve reklam birimi kimlikleri `play-store/release.properties` dosyasında bulunur. Gerekirse `admob.properties.example` dosyasını `admob.properties` olarak kopyalayarak yerel olarak geçersiz kılın; yerel dosya Git’e eklenmez. Debug her zaman Google’ın resmi Native test birimini kullanır; release gerçek birimi kullanır. Kimlikler olmadan Play bundle üretimi engellenir.
+
+Yalnızca Ana Sayfa’da, hızlı araçlar ile dosya listesi arasında Reklam etiketli kart vardır. Kart yüklenmezse boş alan bırakılmaz. UMP uygun reklam isteğine izin vermeden SDK başlatılmaz. Gerekli rıza mesajlarını AdMob Gizlilik ve mesajlaşma bölümünde yayımlayın; gerektiğinde Ayarlar’dan reklam gizlilik tercihleri yeniden açılabilir. Dosya adları veya PDF içeriği hedefleme verisi olarak gönderilmez.

@@ -159,9 +159,7 @@ class PdfWorkflowTest {
         assertNull(SessionStore(context).load())
     }
 
-    @Test fun bundledOcrRecognizesRenderedPageWithoutInternetPermission() = runBlocking {
-        val permissions = context.packageManager.getPackageInfo(context.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
-        assertFalse(permissions.contains("android.permission.INTERNET"))
+    @Test fun bundledOcrRecognizesRenderedPageOfflineCapable() = runBlocking {
         val text = withTimeout(60_000) { PdfUtilities(context).ocr(source, 0) }
         assertTrue("Unexpected OCR output: $text", text.contains("Workshop", ignoreCase = true))
     }
