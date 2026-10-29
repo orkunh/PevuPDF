@@ -1,6 +1,5 @@
 package com.pevuPDF.ui.screens
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -20,16 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.pevuPDF.AppLanguage
 import com.pevuPDF.BuildConfig
 import com.pevuPDF.R
 import com.pevuPDF.t
-
-private fun Context.activity(): Activity? = when (this) {
-    is Activity -> this
-    is android.content.ContextWrapper -> baseContext.activity()
-    else -> null
-}
 
 private fun openExternal(context: Context, intent: Intent, fallback: Intent? = null) {
     try { context.startActivity(intent) }
@@ -47,19 +39,9 @@ private fun openStore(context: Context) = openExternal(context,
 @Composable
 fun SettingsExtras() {
     val context = LocalContext.current
-    var languagePicker by rememberSaveable { mutableStateOf(false) }
     var guide by rememberSaveable { mutableStateOf(false) }
     var about by rememberSaveable { mutableStateOf(false) }
     HorizontalDivider(Modifier.padding(vertical = 16.dp))
-    TextButton(onClick = { languagePicker = true }) {
-        Icon(Icons.Outlined.Language, null)
-        Spacer(Modifier.width(12.dp))
-        Text(t(R.string.language_label, when (AppLanguage.selected(context)) {
-            "tr" -> "Türkçe"
-            "en" -> "English"
-            else -> t(R.string.system_language)
-        }))
-    }
     TextButton(onClick = { guide = true }) {
         Icon(Icons.AutoMirrored.Outlined.HelpOutline, null)
         Spacer(Modifier.width(12.dp)); Text(t(R.string.user_guide))
@@ -81,24 +63,6 @@ fun SettingsExtras() {
     TextButton(onClick = { about = true }) {
         Icon(Icons.Outlined.Info, null); Spacer(Modifier.width(12.dp)); Text(t(R.string.about_app))
     }
-    if (languagePicker) AlertDialog(onDismissRequest = { languagePicker = false },
-        title = { Text(t(R.string.app_language)) },
-        text = {
-            Column {
-                listOf("" to t(R.string.system_language), "tr" to "Türkçe", "en" to "English").forEach { (tag, label) ->
-                    TextButton(onClick = {
-                        languagePicker = false
-                        if (AppLanguage.selected(context) != tag) {
-                            AppLanguage.select(context, tag)
-                            if (Build.VERSION.SDK_INT < 33) context.activity()?.recreate()
-                        }
-                    }, modifier = Modifier.fillMaxWidth()) {
-                        RadioButton(AppLanguage.selected(context) == tag, onClick = null)
-                        Spacer(Modifier.width(8.dp)); Text(label, Modifier.weight(1f))
-                    }
-                }
-            }
-        }, confirmButton = { TextButton(onClick = { languagePicker = false }) { Text(t(R.string.close_action)) } })
     if (guide) AlertDialog(onDismissRequest = { guide = false }, title = { Text(t(R.string.user_guide)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {

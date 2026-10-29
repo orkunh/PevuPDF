@@ -5,7 +5,6 @@
     <!-- Bilerek: INTERNET ve depolama izni yok. Dosya erişimi yalnızca Storage Access Framework ile. -->
     <application
         android:name=".PevuApplication"
-        android:localeConfig="@xml/locales_config"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

@@ -1,12 +1,12 @@
-# CepRapor karşılaştırması — 0.10.0
+# CepRapor karşılaştırması — 0.10.1
 
 CepRapor kaynakları ve son inceleme notları okunarak Pevu PDF için uygun davranışlar uyarlandı.
 
-| Alan | CepRapor | Pevu PDF 0.10.0 |
+| Alan | CepRapor | Pevu PDF 0.10.1 |
 |---|---|---|
-| Dil kaynakları | 14 dil kaynağı ve yerleşim yardımcıları | 285 metin için eksiksiz Türkçe ve İngilizce kaynaklar; diğer cihaz dillerinde İngilizce fallback |
-| Dil seçimi | Cihaz diline göre kaynak seçimi | Uygulama içinde Sistem / Türkçe / English; Android 13+ uygulama dili ayarlarıyla aynı tercih |
-| Tarih ve sıralama | Locale uyarlamaları | Tarihler seçilen dile göre biçimlenir; dosya adı sıralaması locale Collator kullanır |
+| Dil kaynakları | 14 dil kaynağı ve yerleşim yardımcıları | 282 metin için eksiksiz Türkçe ve İngilizce kaynaklar; diğer cihaz dillerinde İngilizce fallback |
+| Dil seçimi | Cihaz diline göre kaynak seçimi | Cihaz dilini otomatik izler; uygulamada veya Android uygulama dili listesinde seçim sunulmaz; eski tercihler temizlenir |
+| Tarih ve sıralama | Locale uyarlamaları | Tarihler cihaz diline göre biçimlenir; dosya adı sıralaması locale Collator kullanır |
 | Büyük yazı ve tablet | LocaleLayoutTuner ve cihaz profilleri | Izgara sütunları genişlik/yazı boyutuna uyar; ayarlar ve uzun düzenleme araçları kaydırılabilir |
 | Rehber | OnboardingActivity / kullanım rehberi | Açma, düzenleme, kaydetme, parola ve OCR için çevrimdışı rehber |
 | Destek ve hakkında | Ayarlar üzerinden erişim | E-posta taslağı, sürüm bilgisi, geliştirici ve kullanılan kütüphane bilgisi |

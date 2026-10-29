@@ -1,7 +1,4 @@
 <resources>
-    <string name="language_label">Language: %1$s</string>
-    <string name="system_language">Follow system</string>
-    <string name="app_language">App language</string>
     <string name="user_guide">User guide</string>
     <string name="contact_support">Contact support</string>
     <string name="rate_app">Rate Pevu PDF</string>

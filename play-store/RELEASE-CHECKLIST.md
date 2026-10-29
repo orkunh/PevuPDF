@@ -1,12 +1,12 @@
 # Play Console yayını
 
-Paket: `com.pevuPDF` — sürüm 0.10.0 (10), min Android 8, hedef SDK 36.
+Paket: `com.pevuPDF` — sürüm 0.10.1 (11), min Android 8, hedef SDK 36.
 Geliştirici: Orkun Hoş — destek: orkunhos@gmail.com.
 Gizlilik: https://pevu-pdf-privacy.calm-boar-0256.chatgpt.site
 
 ## Yükleme
 1. Play Console'da yeni uygulamayı Pevu PDF adıyla oluştur; varsayılan dili seç.
-2. Play App Signing etkinleştir. İmzalı `release-final/Pevu-PDF-0.10.0-10.aab` dosyasını önce dahili teste yükle.
+2. Play App Signing etkinleştir. İmzalı `release-final/Pevu-PDF-0.10.1-11.aab` dosyasını önce dahili teste yükle.
 3. `LISTING.md` metinlerini, 512 px ikon, 1024 × 500 tanıtım görseli ve telefon ekran görüntülerini kullan.
 4. Gizlilik URL'sini ve gerçek destek bilgilerini gir. Reklam: yok. Uygulama erişimi: tüm işlevler girişsiz kullanılabilir. Hesap oluşturma yoktur.
 5. İçerik derecelendirme anketini geliştirici olarak tamamla. Belge aracı kategorisi: Verimlilik. Çocuklara yönelik pazarlama yapılmıyor; hedef yaş gruplarını kendi dağıtım kararına göre seç.
@@ -25,6 +25,6 @@ Resmi açıklama: https://developers.google.com/ml-kit/android-data-disclosure
 `.signing/pevu-upload.p12` ve `.signing/pevu-upload.properties` yalnızca yereldedir. Bu iki dosyayı parola yöneticisi veya şifreli harici yedekte birlikte sakla. GitHub'a, mağaza görsellerine veya açık depoya yükleme. Anahtar kaybında Play Console upload-key reset süreci gerekir. `release-final/pevu-upload-certificate.pem` yalnızca açık sertifikadır.
 
 ## Doğrulananlar
-11 birim testi ve 13 Android enstrümantasyon testi geçti. 285 Türkçe/İngilizce metin ve format parametreleri eşleşti. Android testleri dil kaynaklarını ve gerçek PDF paylaşımını da kapsar. Release derleme, lint (0 hata), imzalar, 64 bit ve 16 KB native hizalama kontrol sonuçları `VALIDATION.md` dosyasındadır. Lint uyarıları bağımlılık güncellemeleri, KTX önerileri, çoğul metin önerileri ve ağ izni olmayan uygulamada kullanılmayan Bouncy Castle TLS sınıflarını içerir.
+11 birim testi ve 14 Android enstrümantasyon testi geçti. 282 Türkçe/İngilizce metin ve format parametreleri eşleşti. Android testleri dil kaynaklarını ve gerçek PDF paylaşımını da kapsar. Release derleme, lint (0 hata), imzalar, 64 bit ve 16 KB native hizalama kontrol sonuçları `VALIDATION.md` dosyasındadır. Lint uyarıları bağımlılık güncellemeleri, KTX önerileri, çoğul metin önerileri ve ağ izni olmayan uygulamada kullanılmayan Bouncy Castle TLS sınıflarını içerir.
 
 Bu dosya Console'da tamamlanmış bir beyan veya Google onayı değildir.

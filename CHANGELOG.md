@@ -1,3 +1,9 @@
+# 0.10.1
+
+- Uygulama dili seçicisi kaldırıldı; dil doğrudan cihaz ayarlarından alınır.
+- Önceki sürümde kaydedilen dil tercihi ve Android uygulama dili geçersiz kılması temizlenir.
+- Android uygulama dili listesine özel seçim kaydı sunulmaz.
+
 # Değişiklik Günlüğü
 
 ## 0.9.0 — 29 Ekim 2026

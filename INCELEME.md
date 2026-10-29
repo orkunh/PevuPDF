@@ -1,5 +1,9 @@
 # Pevu PDF incelemesi — 29 Ekim 2026
 
+## 0.10.1 son durum
+
+Dil seçicisi kaldırıldı. Arayüz doğrudan Android cihaz dilini izler; desteklenmeyen dillerde İngilizce kaynaklar kullanılır. Önceki uygulama dili tercihi temizlenir. Android uygulama dili listesinde de ayrı seçim sunulmaz. Güncel kaynak sayısı iki dilde 282 metindir.
+
 ## 0.10.0 son durum
 
 CepRapor karşılaştırmasıyla 285 metin için Türkçe/İngilizce kaynaklar, sistemle eşleşen dil seçimi, rehber, destek ve hakkında ekranları eklendi. Tarih ve dosya adı sıralaması seçilen dile uyar. Tekli/çoklu PDF paylaşımı kabul edilir. Büyük yazı ve tablet için kaydırma/ızgara düzenlemeleri yapıldı. 11 birim ve 13 Android testi başarılı. Dil eşitliği kontrolü ve yüzde 150 yazı boyutu incelemesi tamamlandı. Dil kapsamı ve farklılıklar [karşılaştırma raporundadır](docs/CEPRAPOR-COMPARISON.md).

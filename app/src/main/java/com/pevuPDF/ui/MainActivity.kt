@@ -41,10 +41,6 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(com.pevuPDF.AppLanguage.wrap(newBase))
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { PevuApp(vm, this) }

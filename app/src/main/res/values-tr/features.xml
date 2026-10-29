@@ -1,7 +1,4 @@
 <resources>
-    <string name="language_label">Dil: %1$s</string>
-    <string name="system_language">Sistemi izle</string>
-    <string name="app_language">Uygulama dili</string>
     <string name="user_guide">Kullanım rehberi</string>
     <string name="contact_support">Destek ile iletişim</string>
     <string name="rate_app">Pevu PDF uygulamasını değerlendir</string>

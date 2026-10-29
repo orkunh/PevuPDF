@@ -19,8 +19,8 @@ class LocalizationTest {
     @Test fun completeUiAndFormattedMessagesUseTheSelectedLanguage() {
         val en = resources("en")
         val tr = resources("tr")
-        assertEquals("App language", en.getString(R.string.app_language))
-        assertEquals("Uygulama dili", tr.getString(R.string.app_language))
+        assertEquals("User guide", en.getString(R.string.user_guide))
+        assertEquals("Kullanım rehberi", tr.getString(R.string.user_guide))
         assertEquals("3 pages selected", en.getString(R.string.selected_pages, 3))
         assertEquals("3 sayfa seçili", tr.getString(R.string.selected_pages, 3))
         assertEquals("Image quality: 75%", en.getString(R.string.image_quality, 75))
@@ -42,8 +42,24 @@ class LocalizationTest {
             val intent = android.content.Intent(action).setType("application/pdf").setPackage(context.packageName)
             assertTrue("No PDF handler for $action", manager.queryIntentActivities(intent, 0).isNotEmpty())
         }
-        val previous = AppLanguage.selected(context)
-        assertThrows(IllegalArgumentException::class.java) { AppLanguage.select(context, "unsupported") }
-        assertEquals(previous, AppLanguage.selected(context))
+    }
+
+    @Test fun previousLanguageOverrideIsClearedAndDeviceLanguageIsUsed() {
+        val preferences = context.getSharedPreferences("pevu_pdf", android.content.Context.MODE_PRIVATE)
+        preferences.edit().putString("language", "en").commit()
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            context.getSystemService(android.app.LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags("en")
+        }
+        AppLanguage.initialize(context)
+        assertFalse(preferences.contains("language"))
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            assertTrue(context.getSystemService(android.app.LocaleManager::class.java).applicationLocales.isEmpty)
+        }
+        val deviceLocale = android.content.res.Resources.getSystem().configuration.locales[0]
+        val deadline = android.os.SystemClock.elapsedRealtime() + 5000
+        while (AppLanguage.context().resources.configuration.locales[0] != deviceLocale && android.os.SystemClock.elapsedRealtime() < deadline) {
+            android.os.SystemClock.sleep(50)
+        }
+        assertEquals(deviceLocale, AppLanguage.context().resources.configuration.locales[0])
     }
 }

@@ -7,7 +7,7 @@ Kısa açıklama: PDF oku, imzala ve düzenle. Sayfaları yönet, görselleri d�
 
 Uzun açıklama:
 
-Pevu PDF ile belgelerini telefonunda oku, not ekle ve düzenle. Sade dosya görünümünden son belgelere ve favorilerine ulaş. Türkçe ve İngilizce arayüz arasında Ayarlar üzerinden geçiş yap; çevrimdışı kullanım rehberinden araçları öğren.
+Pevu PDF ile belgelerini telefonunda oku, not ekle ve düzenle. Sade dosya görünümünden son belgelere ve favorilerine ulaş. Arayüz cihazının dilini otomatik izler; çevrimdışı kullanım rehberinden araçları öğren.
 
 • PDF içinde metin ara, sayfalar arasında gezin.
 • Çizim, vurgulama, altını çizme ve metin notları ekle.
@@ -33,7 +33,7 @@ Short description: Read, sign and organize PDFs. Convert images, compress files 
 
 Full description:
 
-Read and organize documents on your phone with Pevu PDF. Find recent files and favorites in a simple document library. Choose English or Turkish in Settings and learn the tools with the offline user guide.
+Read and organize documents on your phone with Pevu PDF. Find recent files and favorites in a simple document library. The interface follows your device language automatically. Learn the tools with the offline user guide.
 
 • Search PDF text and navigate pages.
 • Add drawings, highlights, underlines and text notes.
