@@ -2,7 +2,7 @@
 
 Official Turkish and English privacy policy for the Pevu PDF Android app (`com.pevuPDF`).
 
-Privacy policy: <https://orkunh.github.io/pevu-pdf-privacy/>
+Privacy policy: <https://orkunh.github.io/PevuPDF/>
 
 Google Play: Public listing pending.
 
@@ -10,6 +10,6 @@ Google Play: Public listing pending.
 
 Pevu PDF Android uygulamasının (`com.pevuPDF`) Türkçe ve İngilizce resmî gizlilik politikası.
 
-Gizlilik politikası: <https://orkunh.github.io/pevu-pdf-privacy/>
+Gizlilik politikası: <https://orkunh.github.io/PevuPDF/>
 
 Google Play: Herkese açık mağaza yayını beklemede.
